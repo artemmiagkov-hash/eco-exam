@@ -1,0 +1,2792 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>Экология — Экзамен (118 ответов)</title>
+  <style>
+    /* ==========================================================================
+       БАЗОВЫЕ ПЕРЕМЕННЫЕ И СТИЛИ МИНИМАЛИСТИЧНОГО ТЁМНОГО ПОРТАЛА (VIP-EXAM STYLE)
+       ========================================================================== */
+    :root {
+      --bg-primary: #090a0f;
+      --bg-secondary: #11131c;
+      --bg-card: #161925;
+      --bg-card-hover: #1d2130;
+      --bg-input: #0e1018;
+      --border-color: #262b3d;
+      --border-active: #3b82f6;
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent-blue: #3b82f6;
+      --accent-blue-soft: rgba(59, 130, 246, 0.14);
+      --accent-emerald: #10b981;
+      --accent-emerald-soft: rgba(16, 185, 129, 0.14);
+      --accent-amber: #f59e0b;
+      --accent-amber-soft: rgba(245, 158, 11, 0.14);
+      --accent-purple: #8b5cf6;
+      --accent-purple-soft: rgba(139, 92, 246, 0.14);
+      --highlight-bg: rgba(250, 204, 21, 0.28);
+      --highlight-text: #fef08a;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 4px 20px rgba(0, 0, 0, 0.35);
+      --font-sans: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.55;
+      font-size: 16px;
+    }
+
+    body {
+      min-height: 100vh;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+      color: inherit;
+    }
+
+    /* ==========================================================================
+       ШАПКА И НАВИГАЦИЯ (ДЕСКТОП / СМАРТФОН)
+       ========================================================================== */
+    .app-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(9, 10, 15, 0.9);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border-color);
+      padding: 12px 16px;
+    }
+
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #2563eb, #10b981);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 16px;
+      color: #fff;
+      flex-shrink: 0;
+    }
+
+    .brand-title {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 8px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-primary);
+      font-size: 0.85rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      user-select: none;
+    }
+
+    .btn:hover {
+      background: var(--bg-card-hover);
+      border-color: #3a425e;
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #fff;
+      font-weight: 600;
+    }
+
+    .btn-primary:hover {
+      background: #2563eb;
+      border-color: #2563eb;
+    }
+
+    .btn-watch {
+      background: #000;
+      border-color: #38bdf8;
+      color: #38bdf8;
+      font-weight: 600;
+    }
+
+    .btn-watch:hover {
+      background: rgba(56, 189, 248, 0.14);
+    }
+
+    /* Поиск */
+    .search-row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .search-wrap {
+      position: relative;
+      flex: 1;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 12px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+      font-size: 0.95rem;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 10px 36px 10px 36px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-input);
+      color: var(--text-primary);
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.16s ease;
+    }
+
+    .search-input:focus {
+      border-color: var(--accent-blue);
+    }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: none;
+      background: var(--bg-card-hover);
+      color: var(--text-secondary);
+      cursor: pointer;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+    }
+
+    .search-clear.visible {
+      display: flex;
+    }
+
+    /* ==========================================================================
+       ОСНОВНОЙ КОНТЕЙНЕР, ФИЛЬТРЫ И СТАТИСТИКА
+       ========================================================================== */
+    .main-container {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px 16px 80px;
+    }
+
+    /* Панель прогресса и фильтров */
+    .controls-panel {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .tabs-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+
+    .tabs-row::-webkit-scrollbar {
+      display: none;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 999px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      font-weight: 600;
+      white-space: nowrap;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .tab-btn:hover {
+      color: var(--text-primary);
+      border-color: #3f4766;
+    }
+
+    .tab-btn.active {
+      background: var(--accent-blue-soft);
+      border-color: var(--accent-blue);
+      color: #93c5fd;
+    }
+
+    .tab-btn.active-emerald {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: #6ee7b7;
+    }
+
+    .tab-btn.active-amber {
+      background: var(--accent-amber-soft);
+      border-color: var(--accent-amber);
+      color: #fcd34d;
+    }
+
+    .subfilters-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      padding: 10px 12px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    .subfilters-row.hidden {
+      display: none;
+    }
+
+    .subtab-btn {
+      padding: 5px 10px;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: var(--bg-card);
+      color: var(--text-secondary);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .subtab-btn:hover {
+      color: var(--text-primary);
+      background: var(--bg-card-hover);
+    }
+
+    .subtab-btn.active {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: #6ee7b7;
+    }
+
+    /* Статистика и массовые действия */
+    .meta-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: var(--text-secondary);
+    }
+
+    .progress-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .progress-bar-bg {
+      width: 72px;
+      height: 6px;
+      background: #23283a;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: var(--accent-emerald);
+      width: 0%;
+      transition: width 0.25s ease;
+    }
+
+    .bulk-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .btn-xs {
+      padding: 5px 10px;
+      font-size: 0.78rem;
+      border-radius: 6px;
+    }
+
+    /* ==========================================================================
+       КАРТОЧКИ ВОПРОСОВ (АККОРДЕОН)
+       ========================================================================== */
+    .questions-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .q-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      transition: border-color 0.16s ease, background-color 0.16s ease;
+    }
+
+    .q-card:hover {
+      border-color: #363e59;
+    }
+
+    .q-card.open {
+      border-color: #3b4b75;
+      box-shadow: var(--shadow-card);
+    }
+
+    .q-card.learned {
+      border-left: 3px solid var(--accent-emerald);
+    }
+
+    .q-header {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 14px 16px;
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      cursor: pointer;
+    }
+
+    .q-num {
+      flex-shrink: 0;
+      min-width: 44px;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      font-weight: 700;
+      text-align: center;
+    }
+
+    .q-num.theory {
+      background: var(--accent-blue-soft);
+      color: #93c5fd;
+      border: 1px solid rgba(59, 130, 246, 0.3);
+    }
+
+    .q-num.practice {
+      background: var(--accent-emerald-soft);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .q-title-wrap {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .q-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+      font-size: 0.74rem;
+      color: var(--text-muted);
+    }
+
+    .q-topic-tag {
+      color: var(--text-secondary);
+      background: rgba(255, 255, 255, 0.04);
+      padding: 1px 7px;
+      border-radius: 4px;
+    }
+
+    .q-title {
+      font-size: 0.98rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      line-height: 1.4;
+      word-wrap: break-word;
+    }
+
+    .q-chevron {
+      flex-shrink: 0;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      transition: transform 0.2s ease;
+      margin-top: 4px;
+    }
+
+    .q-card.open .q-chevron {
+      transform: rotate(180deg);
+      color: var(--accent-blue);
+    }
+
+    .q-body {
+      display: none;
+      padding: 0 16px 16px 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .q-card.open .q-body {
+      display: block;
+    }
+
+    .q-answer {
+      padding-top: 14px;
+      color: #e2e8f0;
+      font-size: 0.95rem;
+      line-height: 1.65;
+      white-space: pre-line;
+    }
+
+    .formula-box {
+      margin: 10px 0;
+      padding: 10px 14px;
+      background: #0d1017;
+      border: 1px solid #283046;
+      border-left: 3px solid var(--accent-blue);
+      border-radius: 8px;
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      color: #93c5fd;
+      overflow-x: auto;
+      white-space: pre-wrap;
+    }
+
+    .svg-diagram-box {
+      margin: 14px 0;
+      padding: 12px;
+      background: #0c0e14;
+      border: 1px solid #283046;
+      border-radius: 10px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .svg-diagram-box svg {
+      width: 100%;
+      max-width: 560px;
+      height: auto;
+      display: block;
+    }
+
+    .svg-caption {
+      font-size: 0.78rem;
+      color: var(--text-secondary);
+      text-align: center;
+    }
+
+    .q-footer {
+      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px dashed rgba(255, 255, 255, 0.08);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .learn-toggle {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-secondary);
+      color: var(--text-secondary);
+      font-size: 0.8rem;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .learn-toggle.checked {
+      background: var(--accent-emerald-soft);
+      border-color: var(--accent-emerald);
+      color: #6ee7b7;
+    }
+
+    mark.hl {
+      background: var(--highlight-bg);
+      color: var(--highlight-text);
+      padding: 0 2px;
+      border-radius: 3px;
+    }
+
+    /* ==========================================================================
+       РАЗДЕЛ ФОРМУЛ (ВКЛАДКА)
+       ========================================================================== */
+    .formulas-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 12px;
+    }
+
+    .f-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .f-card-title {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: #fcd34d;
+    }
+
+    .f-card-code {
+      background: #0c0e14;
+      border: 1px solid #252b3d;
+      border-radius: 8px;
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 0.86rem;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+
+    /* ==========================================================================
+       МОДАЛЬНОЕ ОКНО: ЭКЗАМЕНАЦИОННЫЙ БИЛЕТ / САМОПРОВЕРКА
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(0, 0, 0, 0.78);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      width: 100%;
+      max-width: 720px;
+      max-height: 90vh;
+      background: var(--bg-secondary);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.6);
+    }
+
+    .modal-header {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border-color);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .modal-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .ticket-block {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 14px 16px;
+    }
+
+    .ticket-label {
+      font-size: 0.75rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .ticket-label.t-blue { color: #60a5fa; }
+    .ticket-label.t-green { color: #34d399; }
+
+    .ticket-question {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+    }
+
+    .ticket-answer {
+      display: none;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      font-size: 0.92rem;
+      color: #cbd5e1;
+      white-space: pre-line;
+      line-height: 1.6;
+    }
+
+    .ticket-answer.shown {
+      display: block;
+    }
+
+    /* ==========================================================================
+       РЕЖИМ УМНЫХ ЧАСОВ (WATCH MODE — OLED #000000, 140px - 240px)
+       ========================================================================== */
+    .watch-overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: #000000;
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .watch-overlay.active {
+      display: flex;
+    }
+
+    /* На больших экранах (ПК/смартфон) показываем реалистичную рамку-эмулятор часов,
+       а на реальных часах (<= 260px) она занимает 100% экрана без рамок */
+    .watch-frame {
+      width: 100%;
+      height: 100%;
+      max-width: 240px;
+      max-height: 290px;
+      background: #000000;
+      color: #ffffff;
+      border: 2px solid #262626;
+      border-radius: 36px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      position: relative;
+      box-shadow: 0 0 0 6px #0a0a0a, 0 20px 60px rgba(0, 0, 0, 0.9);
+    }
+
+    .watch-sim-hint {
+      margin-top: 12px;
+      font-size: 0.8rem;
+      color: #94a3b8;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+
+    @media (max-width: 260px) {
+      .watch-frame {
+        max-width: 100vw;
+        max-height: 100vh;
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+      }
+      .watch-sim-hint {
+        display: none !important;
+      }
+    }
+
+    /* Безопасные отступы для круглых и прямоугольных циферблатов */
+    .watch-top-bar {
+      flex-shrink: 0;
+      padding: 12px 14px 6px;
+      background: #000000;
+      border-bottom: 1px solid #1c1c1c;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+    }
+
+    .watch-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: #38bdf8;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .watch-exit-btn {
+      background: #171717;
+      border: 1px solid #333;
+      color: #f87171;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 999px;
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .watch-body {
+      flex: 1;
+      overflow-y: auto;
+      overflow-x: hidden;
+      padding: 8px 10px 24px;
+      scrollbar-width: none;
+    }
+
+    .watch-body::-webkit-scrollbar {
+      display: none;
+    }
+
+    .watch-mode-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .w-tab {
+      background: #121212;
+      border: 1px solid #262626;
+      color: #a3a3a3;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 7px 2px;
+      border-radius: 8px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .w-tab.active {
+      background: #0c4a6e;
+      border-color: #38bdf8;
+      color: #ffffff;
+    }
+
+    .watch-search {
+      width: 100%;
+      background: #121212;
+      border: 1px solid #2e2e2e;
+      border-radius: 8px;
+      padding: 7px 8px;
+      font-size: 13px;
+      color: #fff;
+      margin-bottom: 8px;
+      outline: none;
+    }
+
+    .watch-num-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 5px;
+    }
+
+    .w-num-btn {
+      background: #141414;
+      border: 1px solid #2a2a2a;
+      color: #ffffff;
+      font-size: 14px;
+      font-weight: 700;
+      padding: 10px 0;
+      border-radius: 10px;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    .w-num-btn:active {
+      background: #38bdf8;
+      color: #000;
+    }
+
+    .w-num-btn.learned {
+      border-color: #10b981;
+      color: #6ee7b7;
+    }
+
+    /* Просмотр вопроса на часах */
+    .watch-detail-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 4px;
+      margin-bottom: 8px;
+    }
+
+    .w-nav-btn {
+      background: #171717;
+      border: 1px solid #333;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 7px 9px;
+      border-radius: 8px;
+      cursor: pointer;
+      flex: 1;
+      text-align: center;
+    }
+
+    .w-nav-btn:active {
+      background: #262626;
+    }
+
+    .watch-q-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #38bdf8;
+      line-height: 1.35;
+      margin-bottom: 8px;
+      padding-bottom: 6px;
+      border-bottom: 1px solid #222;
+    }
+
+    .watch-q-text {
+      font-size: 14px;
+      line-height: 1.48;
+      color: #f5f5f5;
+      white-space: pre-line;
+      word-break: break-word;
+    }
+
+    .watch-formula-item {
+      background: #111;
+      border: 1px solid #262626;
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 8px;
+    }
+
+    .watch-formula-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fbbf24;
+      margin-bottom: 4px;
+    }
+
+    .watch-formula-code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      color: #e5e5e5;
+      white-space: pre-wrap;
+      word-break: break-word;
+    }
+
+    /* Пустое состояние поиска */
+    .empty-state {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--text-secondary);
+      background: var(--bg-secondary);
+      border: 1px dashed var(--border-color);
+      border-radius: var(--radius-md);
+    }
+
+    /* Адаптив для мобильных */
+    @media (max-width: 600px) {
+      .brand-title { font-size: 0.98rem; }
+      .q-header { padding: 12px; gap: 10px; }
+      .q-title { font-size: 0.92rem; }
+      .q-body { padding: 0 12px 14px 12px; }
+      .q-answer { font-size: 0.9rem; }
+      .formulas-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       ОСНОВНОЙ ПОРТАЛ (СМАРТФОН / ПЛАНШЕТ / ПК)
+       ======================================================================== -->
+  <header class="app-header">
+    <div class="header-inner">
+      <div class="header-top">
+        <div class="brand">
+          <div class="brand-badge">ЭК</div>
+          <div>
+            <div class="brand-title">Экология — Экзамен (118 вопросов)</div>
+            <div class="brand-sub">50 теоретических • 68 практических • Формулы</div>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button type="button" class="btn btn-primary" id="openTicketBtn">🎲 Билет</button>
+          <button type="button" class="btn btn-watch" id="openWatchBtn">⌚ Режим часов</button>
+        </div>
+      </div>
+
+      <div class="search-row">
+        <div class="search-wrap">
+          <span class="search-icon">🔍</span>
+          <input
+            type="text"
+            id="searchInput"
+            class="search-input"
+            placeholder="Поиск по номеру (напр. Т12, П18), термину, формуле или тексту ответа..."
+            autocomplete="off"
+          />
+          <button type="button" id="searchClear" class="search-clear" title="Очистить поиск">✕</button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- Фильтры -->
+    <section class="controls-panel">
+      <div class="tabs-row" id="mainTabs">
+        <button type="button" class="tab-btn active" data-tab="all">Все (118)</button>
+        <button type="button" class="tab-btn" data-tab="theory">Теория (50)</button>
+        <button type="button" class="tab-btn" data-tab="practice">Практика (68)</button>
+        <button type="button" class="tab-btn" data-tab="formulas">📐 Формулы</button>
+        <button type="button" class="tab-btn" data-tab="unlearned">Невыученные</button>
+      </div>
+
+      <!-- Подфильтры тем практики -->
+      <div class="subfilters-row hidden" id="practiceSubfilters">
+        <button type="button" class="subtab-btn active" data-sub="all">Все темы (1–68)</button>
+        <button type="button" class="subtab-btn" data-sub="map">1–14. Экокарта и интерполяция</button>
+        <button type="button" class="subtab-btn" data-sub="air">15–30. Выбросы и рассеивание</button>
+        <button type="button" class="subtab-btn" data-sub="water">31–43. Водные объекты и очистка</button>
+        <button type="button" class="subtab-btn" data-sub="auto">44–55. Автотранспорт</button>
+        <button type="button" class="subtab-btn" data-sub="stream">56–57. Расчёты по водотоку</button>
+        <button type="button" class="subtab-btn" data-sub="waste">58–68. Классификация отходов</button>
+      </div>
+
+      <!-- Прогресс и кнопки управления списком -->
+      <div class="meta-bar" id="metaBar">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span id="counterLabel">Показано: 118 из 118</span>
+          <div class="progress-pill" title="Прогресс изучения вопросов">
+            <span id="learnedText">Выучено: 0 / 118</span>
+            <div class="progress-bar-bg">
+              <div class="progress-bar-fill" id="progressBarFill"></div>
+            </div>
+          </div>
+        </div>
+        <div class="bulk-actions" id="bulkActions">
+          <button type="button" class="btn btn-xs" id="expandAllBtn">Раскрыть все</button>
+          <button type="button" class="btn btn-xs" id="collapseAllBtn">Свернуть все</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Контент: Список вопросов или Справочник формул -->
+    <section id="contentArea" class="questions-list"></section>
+  </main>
+
+  <!-- ========================================================================
+       МОДАЛЬНОЕ ОКНО: ЭКЗАМЕНАЦИОННЫЙ БИЛЕТ / САМОПРОВЕРКА
+       ======================================================================== -->
+  <div class="modal-backdrop" id="ticketModal">
+    <div class="modal-dialog" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <div class="modal-title">🎲 Тренировочный экзаменационный билет</div>
+        <div style="display:flex; gap:8px;">
+          <button type="button" class="btn btn-xs btn-primary" id="newTicketBtn">Новый билет</button>
+          <button type="button" class="btn btn-xs" id="closeTicketBtn">✕</button>
+        </div>
+      </div>
+      <div class="modal-body" id="ticketBody"></div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       РЕЖИМ УМНЫХ ЧАСОВ (WATCH MODE — OLED #000000)
+       ======================================================================== -->
+  <div class="watch-overlay" id="watchOverlay">
+    <div class="watch-frame">
+      <div class="watch-top-bar">
+        <span class="watch-title" id="watchHeaderTitle">⌚ Экология 118</span>
+        <button type="button" class="watch-exit-btn" id="exitWatchBtn">Выход</button>
+      </div>
+      <div class="watch-body" id="watchBody"></div>
+    </div>
+    <div class="watch-sim-hint">
+      <span>Предпросмотр режима умных часов (OLED 240×290 px)</span>
+      <button type="button" class="btn btn-xs" id="exitWatchHintBtn">Вернуться в обычный режим</button>
+    </div>
+  </div>
+
+  <script>
+    /* ========================================================================
+       ПОЛНАЯ БАЗА ДАННЫХ: 50 ТЕОРЕТИЧЕСКИХ ВОПРОСОВ + 68 ПРАКТИЧЕСКИХ ЗАДАНИЙ
+       + СПРАВОЧНИК ОСНОВНЫХ ФОРМУЛ (100% СОДЕРЖАНИЕ ДОКУМЕНТА)
+       ======================================================================== */
+    const QUESTIONS_DATA = [
+      // ==================== I. ТЕОРЕТИЧЕСКИЕ ВОПРОСЫ (1–50) ====================
+      {
+        id: "T1",
+        type: "theory",
+        num: 1,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "1. Источники экологической опасности. Преднамеренные и непреднамеренные воздействия.",
+        a: "Источниками экологической опасности являются потоки вещества, энергии и информации: в естественной природной среде; в техносфере; в социальной среде; потоки, которые человек потребляет и выделяет в процессе жизнедеятельности. Например, солнечное излучение, сырьё и топливо, отходы производства, информационные потоки. Потоки бывают допустимыми и недопустимыми (опасными). По воздействию на человека различают комфортные, допустимые, опасные и чрезвычайно опасные условия. Антропогенные воздействия делят на преднамеренные — целенаправленные преобразования природы (строительство, разработка месторождений, осушение болот), и непреднамеренные (попутные, побочные) — последствия деятельности, например загрязнение воздуха автомобилями, эвтрофикация от удобрений, кислотные дожди. Негативное воздействие проявляется как загрязнение или нарушение компонентов среды."
+      },
+      {
+        id: "T2",
+        type: "theory",
+        num: 2,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "2. Нормативы качества окружающей среды.",
+        a: "Благоприятная окружающая среда — среда, качество которой обеспечивает устойчивое функционирование естественных экологических систем, природных и природно-антропогенных объектов. Выделяют две группы нормативов: нормативы качества окружающей среды и нормативы допустимого воздействия на неё. Первые характеризуют состояние самой среды: химические (ПДК, ОДК, ОБУВ), физические (ПДУ шума, вибрации, излучения) и биологические показатели. Вторые характеризуют допустимую нагрузку от источников: НДВ (традиционно ПДВ), НДС и другие нормативы. Концентрации измеряются, например, в мг/м³ для воздуха, мг/л для воды, мг/кг для почвы; выбросы и сбросы — массой за время. Условие для одного вещества C/ПДК ≤ 1; для установленных групп суммации — сумма таких отношений ≤ 1."
+      },
+      {
+        id: "T3",
+        type: "theory",
+        num: 3,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "3. Нормирование качества атмосферного воздуха.",
+        a: "Нормирование атмосферного воздуха основано на предельно допустимых концентрациях (ПДК), мг/м³. Различают ПДКм.р. (максимально разовая, кратковременное воздействие около 20–30 минут, предупреждение рефлекторных реакций), ПДКс.с. (среднесуточная, защита при длительном круглосуточном вдыхании) и ПДКр.з. (воздух рабочей зоны, защита при работе в течение трудового стажа). Для ряда веществ предусмотрена также среднегодовая ПДК. ПДК рабочей зоны не применяется к жилой территории. Для одного вещества C ≤ ПДК, для установленной группы суммации Σ(Cᵢ/ПДКᵢ) ≤ 1. Учитывают фоновую концентрацию. Для некоторых веществ установлен ОБУВ. Для общей оценки загрязнения применяют комплексный индекс загрязнения атмосферы ИЗА по пяти наиболее значимым примесям: это отдельный показатель, не заменяющий проверку ПДК. Нормативы берут из СанПиН 1.2.3685-21."
+      },
+      {
+        id: "T4",
+        type: "theory",
+        num: 4,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "4. Нормирование качества воды, почвы, продуктов питания.",
+        a: "Для воды применяют ПДК хозяйственно-питьевого и культурно-бытового водопользования и отдельные рыбохозяйственные ПДК. Единица — мг/л (мг/дм³). Норматив выбирают по назначению водного объекта, учитывают ЛПВ, кислород, БПК, ХПК и микробиологические показатели. Для почв ПДК/ОДК задают в мг/кг; учитывают накопление вещества и переход в воду, воздух и растения. Для продуктов питания устанавливают допустимые уровни токсичных элементов, пестицидов, микотоксинов, радионуклидов и микробиологические показатели с учётом вида продукции. Цель всех нормативов — предупреждение вредного влияния на человека и окружающую среду. СанПиН 1.2.3685-21, приказ Росрыболовства № 296 и ТР ТС 021/2011."
+      },
+      {
+        id: "T5",
+        type: "theory",
+        num: 5,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "5. Антропогенное воздействие на атмосферный воздух.",
+        a: "Основные антропогенные источники загрязнения атмосферы: автотранспорт, металлургия, энергетика, нефтепереработка и химическая промышленность. Источник выделения — оборудование или процесс, где образуется примесь (двигатель, технологическая установка). Источник выброса — объект, из которого она поступает в атмосферу (труба, вентиляционная шахта, открытая площадка). Источники классифицируют по подвижности (стационарные, передвижные), организованности (организованные, неорганизованные), геометрии (точечные, линейные, площадные). По высоте источники делят на следующие группы: наземные до 2 м, низкие 2–10 м, средние 10–30 м, высокие более 30 м. Последствия — смог, кислотные осадки, влияние на здоровье и растения; меры защиты — предотвращение образования примесей, газоочистка, контроль выбросов."
+      },
+      {
+        id: "T6",
+        type: "theory",
+        num: 6,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "6. «Загрязнители» атмосферного воздуха.",
+        a: "Пылегазовые загрязнители: пыль и аэрозоли; металлы (Pb, Hg, Mn, Zn, Cr, Ni); цианиды; газообразные соединения (SO₂, CO, NOₓ, H₂S, углеводороды); канцерогенные, радиоактивные вещества, микроорганизмы. Пыль бывает природной и промышленной; промышленная — неорганической (минеральной и металлической) и органической (растительной и животной). Вред зависит от химического состава, дисперсности и концентрации. CO нарушает перенос кислорода кровью, NO₂ и SO₂ раздражают дыхательные пути, мелкая пыль проникает в лёгкие. Первичные вещества выделяются непосредственно, вторичные образуются в атмосфере. Не следует смешивать четыре класса опасности химических веществ с пятью санитарными классами предприятий."
+      },
+      {
+        id: "T7",
+        type: "theory",
+        num: 7,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "7. Нормативные документы в вопросах охраны атмосферного воздуха.",
+        a: "Основные нормативные документы: 96-ФЗ от 04.05.1999 «Об охране атмосферного воздуха»; 7-ФЗ от 10.01.2002 «Об охране окружающей среды»; приказ Минприроды № 273 от 06.06.2017 (расчёты рассеивания); приказ № 871 от 19.11.2021 (инвентаризация стационарных источников и выбросов); СанПиН 1.2.3685-21 (гигиенические нормативы). Для санитарно-защитных зон применяют постановление Правительства РФ № 222 и санитарные правила. ГОСТ Р 58577-2019 устанавливает правила определения допустимых выбросов загрязняющих веществ промышленными предприятиями."
+      },
+      {
+        id: "T8",
+        type: "theory",
+        num: 8,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "8. Санитарно-защитная зона. Классы опасности предприятий.",
+        a: "Санитарно-защитная зона (СЗЗ) — специальная территория с особым режимом использования вокруг объектов и производств, воздействующих на среду обитания и здоровье человека. Её назначение — отделить промышленную территорию от селитебной (жилой), обеспечить соблюдение гигиенических нормативов. Ориентировочные размеры по санитарной классификации: I — 1000 м, II — 500 м, III — 300 м, IV — 100 м, V — 50 м. Границу обосновывают расчётом рассеивания, шумом и другими физическими факторами, при необходимости измерениями и оценкой риска. Критерии промышленной опасности: количество опасных веществ, вид деятельности, давление, температура и технология. Санитарная классификация предприятий включает пять классов. Классификация опасных производственных объектов (ОПО) по Федеральному закону № 116-ФЗ является самостоятельной системой и включает четыре класса."
+      },
+      {
+        id: "T9",
+        type: "theory",
+        num: 9,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "9. Методы очистки пылегазовых выбросов.",
+        a: "Методы очистки пылегазовых выбросов классифицируют по виду удаляемой примеси: 1) газообразные; 2) взвешенные частицы; 3) парообразные; 4) туманы и брызги. Для газов применяют абсорбцию, адсорбцию, каталитические и термические методы; для взвешенных частиц — сухие, мокрые, электрические; для паров — конденсацию и термическую обработку; для туманов — электрофильтры, тумано- и брызгоуловители. Выбор зависит от состава, размера частиц, температуры, влажности, требуемой эффективности. Эффективность η = (Mвх − Mвых)/Mвх × 100%, где M — массовый поток, г/с. При равных объёмных расходах можно использовать концентрации."
+      },
+      {
+        id: "T10",
+        type: "theory",
+        num: 10,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "10. Методы и аппараты очистки от газообразных примесей.",
+        a: "Четыре основные группы аппаратов для газообразных примесей: абсорбционные (абсорберы — поглощение газов жидкостью); адсорбционные (адсорберы — поглощение поверхностью твёрдого материала); каталитические (реакторы — превращение вещества на катализаторе); термические (печи и горелки — разрушение, чаще окисление при высокой температуре). Пример: SO₂ удаляют щелочной абсорбцией, пары органических растворителей — активированным углём. Каталитический метод позволяет снизить температуру реакции. Конденсация применяется преимущественно для удаления парообразных примесей."
+      },
+      {
+        id: "T11",
+        type: "theory",
+        num: 11,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "11. Методы и аппараты очистки от взвешенных частиц.",
+        a: "Методы очистки от взвешенных частиц: сухие, мокрые и электрические. Сухие: пылеосадительные камеры (гравитация), жалюзийные пылеуловители (инерция), циклоны и мультициклоны (центробежная сила), волокнистые, тканевые и зернистые фильтры. Мокрые: скрубберы Вентури, насадочные и центробежные скрубберы, полые, насадочные, тарельчатые и центробежные газопромыватели, пенные аппараты. Захват происходит каплями, плёнкой, струями или пеной. Электрический способ — заряд частиц и осаждение на электродах. При выборе оценивают размер частиц, сопротивление аппарата, расход жидкости и образование шлама."
+      },
+      {
+        id: "T12",
+        type: "theory",
+        num: 12,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "12. Пылеосадительная камера.",
+        a: "Пылеосадительная камера — простейший аппарат сухой гравитационной очистки. В расширенном корпусе скорость газа снижается; под действием силы тяжести частицы выпадают в бункеры. Типичная скорость газа составляет 0,5–1 м/с, а ориентировочное время пребывания — не менее 50 с; крупность улавливаемых частиц 20–1000 мкм. Для частиц более 50 мкм ориентировочная эффективность составляет 80–90%, менее 20 мкм — 40–50% (в зависимости от конструкции и режима). Для идеальной камеры условие осаждения vос ≥ H·u/L, где vос и u — скорости оседания и газа, м/с, H — высота осаждения, L — длина камеры, м. Достоинства: простота, малое сопротивление, низкая стоимость. Недостатки: большие габариты, слабая очистка мелкой пыли. Применяется как предварительная ступень."
+      },
+      {
+        id: "T13",
+        type: "theory",
+        num: 13,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "13. Циклон.",
+        a: "Циклон — аппарат сухой центробежной очистки. Газ поступает тангенциально в цилиндрическую часть, закручивается; частицы по инерции отбрасываются к стенке и опускаются в бункер. Очищенный газ поднимается внутренним вихрем и выходит через центральную трубу. Характерные скорости газа — порядка 18–20 м/с на входе и 4–8 м/с в выхлопной трубе; для частиц 20, 10 и 5 мкм ориентировочные степени очистки составляют 99,5%, 95% и 85%. Мультициклон — группа малых циклонов, позволяющая обрабатывать большие расходы газа. Достоинства: отсутствие движущихся частей, простота, термостойкость. Недостатки: сопротивление, абразивный износ, слабое улавливание наиболее мелких и липких частиц."
+      },
+      {
+        id: "T14",
+        type: "theory",
+        num: 14,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "14. Волокнистый фильтр.",
+        a: "Волокнистый фильтр — пористая перегородка из беспорядочно расположенных волокон, по возможности равномерно распределённых по объёму. Материалы: стекловолокно, натуральные и синтетические волокна. Частицы осаждаются четырьмя основными механизмами: касание (перехват), инерция, диффузия и электростатическое взаимодействие. Такие фильтры применяются при небольшой концентрации пыли (ориентир менее 2 г/м³); различают фильтры грубой (G), тонкой (F), высокоэффективной (HEPA) и сверхвысокоэффективной (ULPA) очистки. Классы определяются применяемым стандартом. Достоинства: высокая очистка и компактность; недостатки: рост сопротивления, необходимость замены или регенерации, ограничения по температуре и влажности."
+      },
+      {
+        id: "T15",
+        type: "theory",
+        num: 15,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "15. Рукавный фильтр.",
+        a: "Рукавный фильтр — распространённый вид тканевого фильтра. Ткань состоит из упорядоченных волокон; в корпусе установлены рукава, через которые проходит запылённый газ. Пыль задерживается тканью и пылевым слоем, чистый газ отводится. Рукава периодически регенерируют встряхиванием или обратной/импульсной продувкой, пыль ссыпается в бункер. Степень очистки может достигать 99% для мелких частиц порядка 10 мкм и меньше; результат зависит от материала и режима. Достоинства: высокая степень очистки, универсальность. Недостатки: повышенное сопротивление, требования к температуре, влажности и свойствам пыли, износ ткани."
+      },
+      {
+        id: "T16",
+        type: "theory",
+        num: 16,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "16. Скруббер Вентури",
+        a: "Скруббер Вентури — аппарат мокрой газоочистки. Состоит из конфузора (сужения), горловины, диффузора и каплеуловителя. В горловине газ разгоняется (40–150 м/с), дробит подаваемую жидкость на мелкие капли; частицы сталкиваются с ними и захватываются. В диффузоре скорость снижается, затем загрязнённые капли отделяют, например, в центробежном каплеуловителе. Применяется для тонкой пыли (размером примерно от 0,1 мкм) и охлаждения газа. Достоинство — интенсивный контакт фаз; недостатки — высокий перепад давления, расход воды, образование шлама и необходимость его очистки."
+      },
+      {
+        id: "T17",
+        type: "theory",
+        num: 17,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "17. Полый газопромыватель.",
+        a: "Полый (распыливающий) газопромыватель — колонна без насадки, в которой жидкость распыляется форсунками навстречу газу. Газ обычно подаётся снизу, жидкость сверху; контакт происходит на поверхности капель. Пыль захватывается каплями, растворимые примеси переходят в жидкость. Внизу собирается загрязнённый раствор, сверху каплеуловитель препятствует выносу жидкости. Преимущества: простота, небольшое сопротивление, возможность охлаждения газа; недостатки: менее развитая поверхность контакта, чем у насадочных аппаратов, слабая очистка очень мелких частиц."
+      },
+      {
+        id: "T18",
+        type: "theory",
+        num: 18,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "18. Насадочный газопромыватель.",
+        a: "Насадочный газопромыватель — колонна, заполненная насадкой, по поверхности которой течёт орошающая жидкость. Газ движется по свободным проходам между элементами насадки; контакт происходит главным образом на жидкой плёнке. В противоточной схеме газ подаётся снизу, жидкость сверху. Состав: корпус, распределитель жидкости, насадка, опорная решётка, каплеуловитель. Развитая поверхность повышает массообмен; применяются также аппараты с подвижной шаровой насадкой. Недостатки — засорение и неравномерное орошение, возможность захлёбывания при больших нагрузках."
+      },
+      {
+        id: "T19",
+        type: "theory",
+        num: 19,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "19. Пенный пылеуловитель.",
+        a: "Пенный пылеуловитель — мокрый аппарат, в котором газ поступает снизу через отверстия решётки, а вода подаётся сверху. Газ, проходя через слой воды, вспенивает её. На развитой поверхности пены происходит интенсивный захват взвешенных частиц. Загрязнённая жидкость отводится, унесённые капли отделяются. Эффективность зависит от скорости газа, высоты пенного слоя и подачи воды. Достоинства — интенсивный контакт и компактность; недостатки — образование шлама, унос капель, гидравлическое сопротивление и необходимость поддерживать устойчивую пену."
+      },
+      {
+        id: "T20",
+        type: "theory",
+        num: 20,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "20. Массообменные насадки.",
+        a: "Массообменная насадка — элементы, увеличивающие поверхность контакта газа и жидкости. По способу укладки различают регулярные (правильно уложенные, структурированные) и беспорядочные (засыпаемые внавал). Примеры: кольца Рашига, Палля, седла Берля и Инталокс, кольца Heliex, структурированные блоки. Материалы — металл, керамика, углеродные материалы, пластмассы. Требования: большая удельная поверхность и свободный объём, малое сопротивление газовому потоку, хорошее распределение жидкости, коррозионная стойкость, малый объёмный вес."
+      },
+      {
+        id: "T21",
+        type: "theory",
+        num: 21,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "21. Абсорбция газовых примесей.",
+        a: "Абсорбция — поглощение газообразной примеси объёмом жидкости. Абсорбент — жидкость-поглотитель; абсорбтив — поглощаемый компонент до поглощения; абсорбат — поглощённое вещество. Газ-носитель переносит примесь. Физическая абсорбция основана на растворении, химическая — сопровождается реакцией с поглотителем. Движущая сила — отличие фактической концентрации от равновесной. Повышение давления, понижение температуры и увеличение поверхности контакта обычно улучшают физическое поглощение. Десорбция (дегазация) — обратное выделение вещества из жидкости при регенерации."
+      },
+      {
+        id: "T22",
+        type: "theory",
+        num: 22,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "22. Абсорберы",
+        a: "Абсорбер — аппарат, где осуществляется контакт газа и жидкости. Выделяют поверхностные и плёночные (в том числе насадочные), распыливающие и барботажные (тарельчатые) аппараты. В поверхностных контакт идёт на свободной поверхности, в плёночных — на текущей плёнке, в распыливающих — на каплях, в барботажных — при прохождении газа через слой жидкости на тарелках. Тарелки бывают ситчатые, колпачковые, клапанные. Противоток позволяет сохранять движущую силу поглощения по высоте. Очищенный газ и насыщенный раствор выводятся раздельно; раствор регенерируют либо обезвреживают."
+      },
+      {
+        id: "T23",
+        type: "theory",
+        num: 23,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "23. Абсорбенты, требования к ним.",
+        a: "Абсорбент — жидкий поглотитель газовой примеси. Требования: достаточная поглотительная способность (ёмкость), высокая избирательность, низкая летучесть и вязкость, возможность регенерации, термическая и химическая устойчивость, отсутствие значительной коррозионной активности, доступность и невысокая стоимость. Желательно, чтобы органический растворитель имел более высокую температуру кипения, чем вода, если это нужно для регенерации. Кислые газы (например SO₂, HCl) поглощают водой или щелочными растворами по растворимости; аммиак — водой или кислым раствором; органические пары — подходящими органическими растворителями. Перед абсорбцией желательно удалить пыль."
+      },
+      {
+        id: "T24",
+        type: "theory",
+        num: 24,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "24. Адсорбция газовых примесей.",
+        a: "Адсорбция — поглощение примеси поверхностью твёрдого пористого адсорбента. Адсорбтив — вещество до поглощения, адсорбат — на поверхности, десорбция — обратный процесс. Физическая адсорбция обусловлена межмолекулярными силами, сравнительно обратима; химическая — образованием химической связи. В адсорбере с неподвижным слоем фронт насыщения постепенно движется к выходу; после проскока требуется регенерация или замена. Применяются также аппараты с псевдоожиженным слоем. Достоинства: высокая эффективность при малых концентрациях, возможность рекуперации примеси. Недостатки: чувствительность к влаге и пыли, необходимость регенерации. В отличие от абсорбции поглощение идёт на поверхности, а не в объёме жидкости."
+      },
+      {
+        id: "T25",
+        type: "theory",
+        num: 25,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "25. Адсорбенты, требования к ним.",
+        a: "Адсорбент — твёрдый пористый поглотитель. Применяются активированный уголь (органические пары), силикагель и алюмогель (осушка), цеолиты (молекулярные сита с порами определённого размера). Уголь гидрофобен, силикагель — гидрофилен. Требования: высокая адсорбционная ёмкость и селективность, достаточная механическая прочность, малое гидравлическое сопротивление слоя, возможность регенерации, доступность, устойчивость. Размер пор должен соответствовать размеру молекул; свойства адсорбента можно изменять импрегнированием (пропиткой реагентом)."
+      },
+      {
+        id: "T26",
+        type: "theory",
+        num: 26,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "26. Антропогенное воздействие на гидросферу.",
+        a: "Антропогенное воздействие на гидросферу проявляется в истощении вод, зарегулировании и загрязнении. Основные пути поступления загрязнений: атмосферные осадки, поверхностный сток с промышленных площадок и городской застройки, сельскохозяйственный сток, коммунальные и промышленные сточные воды, водный транспорт. Загрязнение бывает химическим (токсиканты и соли), механическим (мусор, взвеси), биологическим (организмы), тепловым (нагретые стоки). Последствия: ухудшение качества воды, эвтрофикация, падение содержания кислорода, нарушение условий жизни гидробионтов. Предупреждение — оборотное водоснабжение, очистка стоков и контроль сбросов."
+      },
+      {
+        id: "T27",
+        type: "theory",
+        num: 27,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "27. Виды и категории водопользования.",
+        a: "По способу использования Водный кодекс РФ выделяет три вида: с забором воды и её возвратом в водный объект; с забором без возврата; без забора. Для нормирования качества воды выделяют хозяйственно-питьевое и культурно-бытовое водопользование, а также рыбохозяйственное. Хозяйственно-питьевое и культурно-бытовое: I категория — источники питьевого водоснабжения и водоснабжения пищевых производств; II категория — купание, спорт и отдых. Рыбохозяйственное: высшая — места обитания, размножения, зимовки, нагула, миграций особо ценных и ценных видов; первая — аналогичные объекты для иных видов, включая все виды рыболовства; вторая — для иных видов за исключением промышленного и прибрежного рыболовства. При установлении категории учитывают официальное назначение участка и применимые нормы."
+      },
+      {
+        id: "T28",
+        type: "theory",
+        num: 28,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "28. Виды воздействия на гидросферу.",
+        a: "Выделяют три основных вида воздействия на гидросферу: истощение, зарегулирование, загрязнение. Истощение — недопустимое сокращение запасов подземных вод или уменьшение поверхностного стока ниже допустимого; причины — чрезмерный водозабор, вырубка лесов, осушение, водоотлив при добыче. Зарегулирование — изменение гидрологического режима, например плотинами и водохранилищами; замедление течения снижает способность водотока к самоочищению. Загрязнение — изменение физических, органолептических и химических свойств воды, появление болезнетворных организмов или иных примесей. Химическое, биологическое, механическое и тепловое загрязнения различают по характеру воздействия."
+      },
+      {
+        id: "T29",
+        type: "theory",
+        num: 29,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "29. Водный след.",
+        a: "Водный след — количество пресной воды, которое потребляется и загрязняется на протяжении жизненного цикла товара, услуги или процесса. Зелёный водный след — потреблённая дождевая вода (например, при выращивании растений). Синий — потреблённая вода из поверхностных и подземных источников. Серый — условный объём воды, необходимый для разбавления загрязнения до установленного норматива; он не равен фактическому водозабору. Для одного вещества Vсер = L/(Cдоп − Cфон), где L — масса загрязнения за период, концентрации — в согласованных единицах. Водный след позволяет учитывать не только непосредственное бытовое потребление, но и скрытые затраты воды при производстве продукции."
+      },
+      {
+        id: "T30",
+        type: "theory",
+        num: 30,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "30. Виды сточных вод, источники их образования.",
+        a: "Классификация сточных вод: хозяйственно-бытовые, промышленные, сельскохозяйственные и атмосферные (ливневые). Бытовые образуются при использовании воды населением и содержат органику, биогены и микроорганизмы. Промышленные — при технологических операциях, охлаждении, мойке оборудования; состав зависит от производства. Сельскохозяйственные — сток с полей и животноводческих объектов, удобрения, органика и пестициды. Атмосферные — дождевые и талые воды с территории, загрязнённые пылью и нефтепродуктами. Раздельный сбор и локальная очистка позволяют не смешивать токсичные стоки с биоразлагаемыми."
+      },
+      {
+        id: "T31",
+        type: "theory",
+        num: 31,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "31. Нормативные документы в вопросах охраны водных объектов.",
+        a: "Основные нормативные документы: СанПиН 1.2.3685-21 — гигиенические нормативы; приказ Росрыболовства № 296 от 26.05.2025 — нормы качества рыбохозяйственных вод; постановление Правительства РФ № 1391 от 10.09.2020 — правила охраны поверхностных водных объектов; Водный кодекс РФ № 74-ФЗ; 7-ФЗ «Об охране окружающей среды». Дополнительно приказ Минприроды № 1118 от 29.12.2020 регулирует разработку НДС; 416-ФЗ — водоснабжение и водоотведение, СанПиН 2.1.3684-21 — санитарные требования. Нормы выбирают по назначению водного объекта и действующей редакции документов."
+      },
+      {
+        id: "T32",
+        type: "theory",
+        num: 32,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "32. Методы и аппараты очистки сточных вод от грубодисперсных примесей.",
+        a: "Основные методы: отстаивание, фильтрация, центрифугирование и флотация. Отстаивание (отстойники, песколовки) отделяет частицы под действием тяжести; всплывающие примеси снимают с поверхности, например в нефтеловушке. Фильтрация (решётки, сетки, зернистые фильтры) задерживает примеси перегородкой. Центрифугирование (гидроциклоны, центрифуги) ускоряет разделение за счёт центробежного поля. Флотация переносит плохо смачиваемые частицы и капли масла к поверхности пузырьками газа. Грубые примеси удаляют в начале схемы, чтобы защитить насосы и последующие сооружения. Уловленный осадок удаляют и обезвоживают."
+      },
+      {
+        id: "T33",
+        type: "theory",
+        num: 33,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "33. Методы и аппараты очистки сточных вод от мелкодисперсных примесей.",
+        a: "Для мелкодисперсных примесей применяют коагуляцию, флокуляцию, электрокоагуляцию и электрофлотацию. Коагуляция — слипание коллоидных частиц при столкновениях после снижения их устойчивости; коагулянты — соли железа и алюминия. Флокуляция — образование рыхлых осаждающихся хлопьев под действием добавленных веществ (флокулянтов), часто полимеров. При электрокоагуляции активные соединения могут образовываться за счёт растворения электродов; при электрофлотации пузырьки газа, выделяющиеся на электродах, выносят примеси вверх. После укрупнения частицы отделяют отстойником, флотацией или фильтром."
+      },
+      {
+        id: "T34",
+        type: "theory",
+        num: 34,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "34. Методы и аппараты очистки сточных вод от растворенных примесей.",
+        a: "Для удаления растворённых минеральных примесей и ионов применяют следующие методы: дистилляция (испарение и конденсация воды); ионный обмен (замена ионов на ионите); обратный осмос (проход воды через мембрану под давлением с удержанием солей); реагентная обработка (перевод ионов в нерастворимую форму); электродиализ (перенос ионов через селективные мембраны электрическим полем); замораживание (выделение относительно чистого льда с отделением концентрата). Аппараты — испарители, ионообменные колонны, мембранные установки, реакторы-осадители, электродиализаторы. Метод выбирают по составу, концентрации и требуемому качеству воды."
+      },
+      {
+        id: "T35",
+        type: "theory",
+        num: 35,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "35. Методы и аппараты очистки сточных вод от органических примесей.",
+        a: "Органические примеси удаляют регенеративными и деструктивными методами. Регенеративные выделяют вещество для возможного повторного использования: экстракция, адсорбция, ректификация, обратный осмос, ультрафильтрация. Экстракция — перенос примеси в несмешивающийся с водой растворитель; экстракт — раствор извлечённого вещества, рафинат — оставшаяся обеднённая смесь. Деструктивные методы разрушают загрязнитель: биохимические, жидкофазное, парофазное и электрохимическое окисление. Возможность биологической очистки оценивают по отношению БПКполн/ХПК: чем выше доля биоразлагаемой органики, тем благоприятнее условия. Аппараты — экстракторы, адсорберы, мембранные установки, аэротенки и реакторы окисления."
+      },
+      {
+        id: "T36",
+        type: "theory",
+        num: 36,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "36. Методы и аппараты очистки сточных вод от растворенных газов.",
+        a: "Применяют отдувку, нагрев и реагентные методы. Отдувка — контакт воды с воздухом или другим газом, при котором растворённая примесь переходит в газовую фазу; аппараты — насадочные дегазаторы, аэрационные колонны. Нагрев уменьшает растворимость большинства газов; вакуум также способствует дегазации. Реагентные методы связывают или окисляют газообразную примесь. Например, для CO₂, H₂S и NH₃ важны температура и pH, определяющий долю молекулярной формы. Выделившиеся токсичные газы необходимо улавливать, чтобы не переносить загрязнение из воды в атмосферу."
+      },
+      {
+        id: "T37",
+        type: "theory",
+        num: 37,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "37. Методы и аппараты очистки сточных вод от биогенных компонентов.",
+        a: "Биогенные компоненты — прежде всего соединения азота и фосфора, избыток которых вызывает эвтрофикацию водоёмов. Аммоний окисляют в аэробной зоне до нитритов и нитратов (нитрификация). Затем в бескислородной по свободному кислороду зоне нитраты восстанавливаются до молекулярного азота (денитрификация); нужен источник органического углерода. Фосфор удаляют биологически с избыточным илом либо реагентным осаждением солями железа и алюминия с последующим отделением осадка. Аппараты — аэротенки с соответствующими зонами, реакторы-смесители, отстойники и фильтры. Контроль — формы азота, общий азот, фосфаты, общий фосфор."
+      },
+      {
+        id: "T38",
+        type: "theory",
+        num: 38,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "38. Структура биологических очистных сооружений.",
+        a: "Технологическая схема биологических очистных сооружений (БОС) включает шесть основных этапов: 1) механическая очистка — решётки, сетки, песколовки, первичные отстойники; 2) химическая (при необходимости) — реагентный смеситель, нейтрализатор; 3) физико-химическая (при необходимости) — флотомашина, ионообменная колонна, адсорбер; 4) биологическая — аэротенк, биофильтр или биологический пруд; 5) обеззараживание — УФ, озон, хлор, термическая обработка; 6) обработка осадков — стабилизация, сгущение и обезвоживание. Вторичный отстойник размещён после аэротенка, отделяет активный ил, который частично возвращают. Конкретная схема зависит от состава стоков; не все дополнительные ступени обязательны."
+      },
+      {
+        id: "T39",
+        type: "theory",
+        num: 39,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "39. Химические и физико-химические методы очистки сточных вод.",
+        a: "Химические методы основаны на реакциях, которые превращают загрязнение в менее опасную или отделяемую форму: нейтрализация, окисление, восстановление, реагентное осаждение металлов. Физико-химические методы основаны на межфазном переносе и разделении: коагуляция, флокуляция, флотация, адсорбция, экстракция, ионный обмен и мембранные методы. Например, ионный обмен позволяет заменить Ca²⁺ и Mg²⁺ на Na⁺ при умягчении, а экстракция — извлечь органику в растворитель. Выбирают метод по форме загрязнения и требуемому качеству. Образующиеся осадки, концентраты и насыщенные реагенты требуют обработки или регенерации."
+      },
+      {
+        id: "T40",
+        type: "theory",
+        num: 40,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "40. Аэробная очистка сточных вод.",
+        a: "Биохимическая очистка применяется для удаления растворённой органики из хозяйственно-бытовых и промышленных вод. Аэробный процесс идёт с участием микроорганизмов при наличии растворённого кислорода. Органика окисляется, образуются CO₂, вода, минеральные вещества и новая биомасса. Для аэробной очистки применяют аэротенки, биофильтры (микроорганизмы на загрузке) и биологические пруды. Основные условия: биоразлагаемость веществ, подходящий pH и температура, наличие питательных элементов и кислорода, отсутствие токсичных концентраций. БПК характеризует расход кислорода при биохимическом окислении, ХПК — кислородный эквивалент химического окисления, обе величины обычно в мг O₂/л воды. Отношение БПК/ХПК показывает пригодность стоков к биологической очистке."
+      },
+      {
+        id: "T41",
+        type: "theory",
+        num: 41,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "41. Анаэробная обработка осадков сточных вод.",
+        a: "Анаэробная обработка осадков — разложение органических веществ микроорганизмами без свободного кислорода. Для анаэробной обработки применяют септитенк, двухъярусный отстойник и метантенк. В септитенке осадок отстаивается и сбраживается; в двухъярусном отстойнике отстаивание и сбраживание пространственно разделены. Метантенк — герметичный аппарат управляемого сбраживания, обычно с подогревом и перемешиванием. Органика преобразуется через гидролиз, кислотное брожение и метанообразование в биогаз (метан и CO₂) и стабилизированный осадок. Затем осадок сгущают, обезвоживают фильтрами или центрифугами и направляют на дальнейшую обработку."
+      },
+      {
+        id: "T42",
+        type: "theory",
+        num: 42,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "42. Методы обеззараживания сточных вод.",
+        a: "Выделяют четыре основных способа обеззараживания: УФ-обработка, озонирование, хлорирование и термическая обработка. УФ-излучение повреждает генетический материал микроорганизмов; важно, чтобы вода была достаточно прозрачной. Озон — сильный окислитель, разрушает микроорганизмы и ряд загрязнений, не даёт длительного остаточного действия. Хлорирование эффективно и обеспечивает остаточное обеззараживание, но возможны побочные продукты и требуется контроль остаточного хлора. Термическая обработка инактивирует микроорганизмы нагревом, но энергозатратна. Эффективность подтверждают микробиологическими анализами."
+      },
+      {
+        id: "T43",
+        type: "theory",
+        num: 43,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "43. Процессы окисления при очистке сточных вод.",
+        a: "Окисление — процесс отдачи электронов и повышения степени окисления вещества. В очистке сточных вод окислители переводят загрязнения в менее опасную форму либо разрушают их. В качестве окислителей применяют кислород воздуха, озон, пероксид водорода, хлор и хлорсодержащие реагенты, перманганат калия и другие окислители. Пример: Fe²⁺ окисляют до Fe³⁺, после чего железо осаждают в виде Fe(OH)₃. Озон применяется для обесцвечивания, удаления запаха и обеззараживания; H₂O₂ — для окисления органических и неорганических примесей, иногда с катализатором. Важны pH, дозировка и время контакта."
+      },
+      {
+        id: "T44",
+        type: "theory",
+        num: 44,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "44. Процессы восстановления при очистке сточных вод.",
+        a: "Восстановление — процесс присоединения электронов, при котором степень окисления вещества понижается. Его используют для перевода загрязнителя в менее токсичное состояние или форму, пригодную для осаждения. Например, Cr(VI) восстанавливают до Cr(III) гидросульфитом натрия либо диоксидом серы, затем осаждают Cr(OH)₃. В качестве восстановителей также применяют соединения железа(II), сульфиты и другие вещества. Контролируют pH и окислительно-восстановительный потенциал, после реакции удаляют образовавшийся осадок."
+      },
+      {
+        id: "T45",
+        type: "theory",
+        num: 45,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "45. Нейтрализация при очистке сточных вод.",
+        a: "Нейтрализация — химическая реакция кислоты с основанием, приводящая к ослаблению их характерных свойств. Ионное уравнение H⁺ + OH⁻ → H₂O. Способы нейтрализации: взаимная нейтрализация кислых и щелочных сточных вод, добавление реагентов, фильтрование через нейтрализующие материалы, обработка щелочных стоков кислыми дымовыми газами. Кислые воды нейтрализуют известью или щёлочью, щелочные — кислотой или CO₂. В нейтрализаторе поддерживают требуемый pH с помощью дозирования и перемешивания. Необходимо учитывать выделение тепла и образование осадков."
+      },
+      {
+        id: "T46",
+        type: "theory",
+        num: 46,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "46. Удаление ионов тяжелых металлов при очистке сточных вод.",
+        a: "Основной химический метод удаления тяжёлых металлов — перевод растворённых ионов в малорастворимые соединения. Основные реагенты: гидроксиды кальция и натрия, карбонат натрия, сульфид натрия и некоторые отходы, пригодные как реагенты. Пример: Zn²⁺ + 2OH⁻ → Zn(OH)₂↓; аналогично Cu²⁺ + 2OH⁻ → Cu(OH)₂↓. Осадок отделяют отстаиванием и фильтрованием. Оптимальный pH зависит от металла: избыток щёлочи может растворить амфотерные гидроксиды. Cr(VI) предварительно восстанавливают. Для доочистки применяют сорбцию, ионный обмен и мембраны. Металлосодержащий осадок — отдельный отход."
+      },
+      {
+        id: "T47",
+        type: "theory",
+        num: 47,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "47. Отстойник.",
+        a: "Отстойник — сооружение для удаления взвесей гравитационным осаждением. Различают горизонтальные, вертикальные и радиальные отстойники. В горизонтальном вода движется вдоль резервуара, в вертикальном поднимается вверх, осадок выпадает вниз; в радиальном поток распределяется от центра к периферии. Основные узлы: входное распределительное устройство, зона осаждения, сбор осадка, отвод осветлённой воды. Первичный отстойник удаляет взвесь перед биологической очисткой, вторичный отделяет активный ил. Для идеального горизонтального аппарата нагрузку Q/A (м/ч) сопоставляют со скоростью осаждения, где Q — расход, м³/ч, A — площадь зеркала, м²."
+      },
+      {
+        id: "T48",
+        type: "theory",
+        num: 48,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "48. Гидроциклон.",
+        a: "Гидроциклон — аппарат центробежного осаждения примесей из сточных вод. Различают напорные и открытые (безнапорные) гидроциклоны. Поток поступает тангенциально, закручивается; более тяжёлые частицы отбрасываются к стенкам, сгущённая суспензия удаляется снизу, осветлённая вода — через слив. Аппарат компактный, без движущихся частей, но требует достаточного напора (для напорной конструкции), подвержен абразивному износу, хуже выделяет очень мелкие частицы. Используется для механической очистки и разделения суспензий."
+      },
+      {
+        id: "T49",
+        type: "theory",
+        num: 49,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "49. Аэротенк.",
+        a: "Аэротенк — проточный резервуар с искусственной аэрацией, содержащий активный ил. Воздух подаётся через пористые пластины, трубы, механические или другие аэраторы, обеспечивает кислород и перемешивание. Микроорганизмы активного ила окисляют органические загрязнения; во вторичном отстойнике ил отделяется от очищенной воды. Возвратный ил возвращают, избыточный удаляют на обработку. Для устойчивой работы важны концентрация кислорода, температура, pH, БПК/ХПК, количество активного ила и отсутствие токсичных примесей. В холодный период биологические процессы замедляются."
+      },
+      {
+        id: "T50",
+        type: "theory",
+        num: 50,
+        topicKey: "theory",
+        topicName: "Теория",
+        q: "50. Метантенк.",
+        a: "Метантенк — герметичное сооружение анаэробного сбраживания осадков сточных вод. Содержит резервуар, подвод сырого осадка, подогрев, мешалку, газосбор и отвод сброженного осадка. Органика разлагается микроорганизмами без кислорода; образуется биогаз, преимущественно метан и углекислый газ. Процесс уменьшает количество легкоразлагаемой органики и стабилизирует осадок. Используются мезофильный и термофильный температурные режимы. Газ можно использовать для получения энергии после подготовки; осадок направляют на обезвоживание. Требуются герметичность и безопасное обращение с биогазом."
+      },
+
+      // ==================== II. ПРАКТИЧЕСКИЕ ЗАДАНИЯ (1–68) ====================
+      // --- 1–14. Инженерно-экологическая карта и интерполяция ---
+      {
+        id: "P1",
+        type: "practice",
+        num: 1,
+        topicKey: "map",
+        topicName: "1–14. Экокарта и интерполяция",
+        q: "1. Дайте определение терминам нарушение и загрязнение. Приведите примеры на инженерно-экологической карте.",
+        a: "Нарушение — изменение структуры или целостности компонентов природной среды. Загрязнение — привнесение в среду или возникновение в ней новых, нехарактерных химических, физических, биологических или информационных агентов либо повышение их концентрации или уровня сверх обычно наблюдавшихся. Нарушение и загрязнение являются различными формами негативного воздействия на окружающую среду. На карте нарушение: карьерная выемка № 25 в нижней части листа, рубка № 24 вдоль верхнего контура выемки. Потенциальное загрязнение: завод удобрений № 1 вверху слева и его хвостохранилище № 2 справа. На карте показаны источники возможного загрязнения, а не результаты измерений. При описании расположения объектов верх листа условно принят за север; номера объектов соответствуют легенде карты."
+      },
+      {
+        id: "P2",
+        type: "practice",
+        num: 2,
+        topicKey: "map",
+        topicName: "1–14. Экокарта и интерполяция",
+        q: "2. На инженерно-экологической карте покажите геомеханические нарушения окружающей среды.",
+        a: "Геомеханические нарушения: деформации (уплотнение, разрыхление, проседание, трещины), провалы, выемки, насыпи, застройка. На карте карьерная выемка № 25 — большая замкнутая фигура ниже нижней чёрно-белой линии; отвальные насыпи № 19 — справа от канав № 16–17 и хвостохранилищ № 14–15, № 26 — непосредственно ниже карьера. В легенде высота отвалов 12 м. Застройка — завод № 1 вверху слева, фабрики № 7–8 слева от оз. Круглого. Хвостохранилища № 2, 11, 12, 14, 15 также изменяют рельеф. Провалы и трещины отдельно не обозначены."
+      },
+      {
+        id: "P3",
+        type: "practice",
+        num: 3,
+        topicKey: "map",
+        topicName: "1–14. Экокарта и интерполяция",
+        q: "3. На инженерно-экологической карте покажите гидродинамические нарушения окружающей среды.",
+        a: "Гидродинамические нарушения делят на поверхностные (зарегулирование, каналы, затопление рельефа, истощение, заболачивание) и подземные (подтопление, осушение, заболачивание). На карте: водозабор № 5 — справа от оз. Круглого, возможное истощение; водоотстойная канава № 16–17 — справа и ниже озера вокруг № 14–15, искусственное изменение движения вод; болото технологического происхождения № 18 — выше и справа от озера, пример заболачивания; накопитель оборотной воды № 13 — ниже озера. Подземные нарушения: карьер № 25, вскрывающий юрский водоносный горизонт, внизу карты. Реальные уровни и направление подземных вод без данных не установлены."
+      },
+      {
+        id: "P4",
+        type: "practice",
+        num: 4,
+        topicKey: "map",
+        topicName: "1–14. Экокарта и интерполяция",
+        q: "4. На инженерно-экологической карте покажите аэродинамические нарушения окружающей среды.",
+        a: "Аэродинамические нарушения — разрежения (ветровые тени), возмущение направления потоков и антропогенные температурные инверсии. Естественная температурная инверсия сама по себе не считается нарушением. На карте вероятные препятствия: отвалы № 19 (справа от канав № 16–17) и № 26 (ниже карьера), высота 12 м; здания завода № 1, фабрик № 7–8; карьер № 25. За препятствием по ветру может возникнуть ветровая тень. Без направления ветра, температурных измерений и высот зданий нельзя указать конкретный контур или утверждать наличие инверсии."
+      },
+      {
+        id: "P5",
+        type: "practice",
+        num: 5,
+        topicKey: "map",
+        topicName: "1–14. Экокарта и интерполяция",
+        q: "5. На инженерно-экологической карте покажите биоморфологические нарушения окружающей среды.",
+        a: "Биоморфологические нарушения: фитоценотические (повреждение или уничтожение растительности), зооценотические (распугивание, уничтожение животных, нарушение размножения), микробоценотические (нарушение сообществ микроорганизмов). На карте самый наглядный пример — рубка леса № 24 по верхнему контуру карьера № 25 ниже лесной полосы № 23. Это фитоценотическое нарушение. Карьер и отвалы № 19, 26 также могут нарушать местообитания. № 20–22 — рекультивация (восстановление). Зоо- и микробоценотические нарушения не обозначены отдельными знаками; нужны сведения о животных и микробных сообществах."
+      },
+      {
+        id: "P6",
+        type: "practice",
+        num: 6,
+        topicKey: "map",
+        topicName: "1–14. Экокарта и интерполяция",
+        q: "6. На инженерно-экологической карте покажите химическое загрязнение окружающей среды.",
+        a: "Химическое загрязнение — поступление новых химических веществ или увеличение концентрации существующих сверх обычного уровня. Делится на загрязнение атмосферы, гидросферы и литосферы. На карте потенциальные источники: завод удобрений № 1 и хвостохранилище № 2 вверху слева; котельные № 3 и 10; фабрики № 7–8 слева от озера; хвостохранилища № 11–12, 14–15 и отвалы № 19, 26. Воздух загрязняется выбросами и пылением, вода — стоками и фильтратами, почва — просыпями и осаждением пыли. Это источники и возможные пути, а не подтверждённые границы загрязнения."
+      },
+      {
+        id: "P7",
+        type: "practice",
+        num: 7,
+        topicKey: "map",
+        topicName: "1–14. Экокарта и интерполяция",
+        q: "7. На инженерно-экологической карте покажите химическое загрязнение атмосферного воздуха.",
+        a: "К потенциальным источникам загрязнения относятся завод № 1 (верхний левый угол, справа от котельной № 3), котельные № 3 и 10 (№ 10 под фабриками), пункты перегрузки № 6, 9, 9′ возле завода и фабрик, хвостохранилища № 2, 11–12, 14–15 и отвалы № 19, 26. Возможные загрязнители — пыль сырья и хвостов, продукты сгорания топлива (NOₓ, CO, SO₂ в зависимости от топлива), технологические газы. Это вероятные источники выбросов, а не доказанные зоны загрязнения. Для зоны нужны метеоданные, параметры выбросов и концентрации."
+      },
+      {
+        id: "P8",
+        type: "practice",
+        num: 8,
+        topicKey: "map",
+        topicName: "1–14. Экокарта и интерполяция",
+        q: "8. На инженерно-экологической карте покажите химическое загрязнение подземных и поверхностных вод.",
+        a: "Поверхностные воды: оз. Круглое в центре, река с подписью «р. Котынка» (под верхней чёрно-белой линией слева; стрелка показывает течение влево), болото № 18 справа и выше озера, канава № 16–17 у хранилищ № 14–15. Риск поступления стоков из фабрик № 7–8, хвостохранилищ и накопителя № 13. Подземные воды: карьер № 25 вскрывает юрский водоносный горизонт; возможна фильтрация из хвостохранилищ № 2, 11–12, 14–15. Водозабор № 5 — справа от озера, чувствительный объект. Для подтверждения нужны анализы воды, направление подземного потока, герметичность сооружений."
+      },
+      {
+        id: "P9",
+        type: "practice",
+        num: 9,
+        topicKey: "map",
+        topicName: "1–14. Экокарта и интерполяция",
+        q: "9. На инженерно-экологической карте покажите химическое загрязнение литосферы.",
+        a: "Литосфера включает горные породы и почвы. К потенциальным источникам загрязнения относятся хвостохранилище завода № 2 справа от завода № 1, старые № 11 и 12 южнее озера, № 14 и 15 восточнее/юго-восточнее озера, отвалы № 19 у канав и № 26 ниже карьера. Возможны фильтрация загрязнённых растворов, осаждение пыли, накопление реагентов и металлов в почве. Пункты перегрузки № 6, 9, 9′ также могут загрязнять грунт просыпями. Фактические химические аномалии без проб почв и пород не определяются."
+      },
+      {
+        id: "P10",
+        type: "practice",
+        num: 10,
+        topicKey: "map",
+        topicName: "1–14. Экокарта и интерполяция",
+        q: "10. На инженерно-экологической карте покажите физическое загрязнение окружающей среды.",
+        a: "Физическое загрязнение — изменение естественного уровня физических энергетических величин среды. Различают тепловое, электромагнитное, радиационное, световое, шумовое и вибрационное загрязнения. На карте тепловое: котельные № 3 (слева от завода) и № 10 (ниже фабрик), возможные нагретые выбросы. Шум и вибрация: фабрики № 7–8, завод № 1, карьер № 25, транспортные коммуникации (тип линий не расшифрован). Электромагнитное, световое и радиационное загрязнение не обозначены. Наличие и уровни физических воздействий определяются измерениями."
+      },
+      {
+        id: "P11",
+        type: "practice",
+        num: 11,
+        topicKey: "map",
+        topicName: "1–14. Экокарта и интерполяция",
+        q: "11. На инженерно-экологической карте покажите биологическое загрязнение окружающей среды.",
+        a: "Биологическое загрязнение — привнесение и размножение нехарактерных для среды видов либо увеличение численности уже существующих организмов сверх естественного уровня. На карте отдельного знака биологического загрязнения нет. Потенциальные участки обследования: технологическое болото № 18 выше и справа от оз. Круглого, накопитель оборотной воды № 13 ниже озера, озеро и водоток. Застой воды и поступление биогенов могут вызвать массовое развитие водорослей и микроорганизмов, но само наличие болота не доказывает загрязнение. Нужны биологические и санитарные анализы."
+      },
+      {
+        id: "P12",
+        type: "practice",
+        num: 12,
+        topicKey: "map",
+        topicName: "1–14. Экокарта и интерполяция",
+        q: "12. На инженерно-экологической карте покажите информационное загрязнение окружающей среды.",
+        a: "Информационное загрязнение — это поток негативной информации, поступающей к человеку и нарушающей его жизнедеятельность. Шум, электромагнитное и химическое загрязнения относятся к другим видам воздействия. На карте нет условных знаков источников негативной информации и сведений о её воздействии на человека. Промышленные объекты № 1, 7–8, карьер № 25 и отвалы № 19, 26 можно обсуждать как возможные источники негативного зрительного восприятия только при дополнительном обосновании; однозначно показать информационное загрязнение по этой карте нельзя."
+      },
+      {
+        id: "P13",
+        type: "practice",
+        num: 13,
+        topicKey: "map",
+        topicName: "1–14. Экокарта и интерполяция",
+        q: "13. Дайте определение терминам интерполяция и экстраполяция. Рассчитайте положение точек между 2 точками с известными значениями коэффициентов контрастности и известным расстоянием между точками.",
+        a: "Интерполяция — оценка значения внутри интервала известных точек; экстраполяция — оценка за его пределами. Требуется найти положение точки заданного уровня K*. Дано: K₁, K₂ — коэффициенты контрастности (безразмерные), L — расстояние между точками, м, K* — искомый уровень. При линейном изменении:\n\nK(x) = K₁ + (K₂ − K₁)·x/L.\nx = L·(K* − K₁)/(K₂ − K₁).\n\nРасстояние x откладывается от первой точки ко второй; при 0 ≤ x ≤ L это интерполяция. При K₁ = K₂ решение либо любое положение (K* = K₁), либо отсутствует. Для исходного масштаба 1:10 000 один сантиметр на оригинале соответствует 100 м; при печати с изменением масштаба откалибровать длину."
+      },
+      {
+        id: "P14",
+        type: "practice",
+        num: 14,
+        topicKey: "map",
+        topicName: "1–14. Экокарта и интерполяция",
+        q: "14. Проанализируйте выданную инженерно-экологическую карту на наличие ошибок и исправьте их.",
+        a: "Проверка карты:\n1) Легенда нумерует объекты 1–26, а маленькие чёрные квадраты имеют отдельные номера 1–12, включая 10а/10б; назначения точек и их данные не расшифрованы — добавить отдельную легенду.\n2) Две чёрно-белые линии и соединительные линии не объяснены — указать тип коммуникаций.\n3) Нет стрелки севера и координатной сетки — обозначить ориентацию.\n4) Зоны № 18–23 показаны стрелками без чётких границ — уточнить контуры и смысл стрелок.\n5) Водозабор № 5 находится справа (выше по течению при стрелке на реке влево); переносить его без анализа не требуется. Проверить его защиту от фильтрации и других источников.\n6) Карьер № 25 вскрывает водоносный горизонт — проверить защиту от проникновения загрязнений; рекультивацию № 20–22 проверить по фактическим концентрациям.\n\nПеречисленные недостатки относятся к оформлению карты и полноте сведений. Карьер представляет собой выемку, отвал — насыпь, рубка леса — фитоценотическое нарушение, водозабор может вызвать истощение вод. Ошибки размещения объектов и фактические границы загрязнения нельзя установить однозначно без дополнительных данных."
+      },
+
+      // --- 15–30. Нормирование и рассеивание выбросов ---
+      {
+        id: "P15",
+        type: "practice",
+        num: 15,
+        topicKey: "air",
+        topicName: "15–30. Выбросы и рассеивание",
+        q: "15. Рассчитайте коэффициент суммарного загрязнения по заданным значениям концентраций загрязняющих веществ и соответствующим ПДК.",
+        a: "Дано: Cᵢ — концентрация i-го вещества, ПДКᵢ — соответствующий норматив в тех же единицах (мг/л, мг/м³ или мг/кг); n — число учитываемых веществ. Рассчитать Kᵢ = Cᵢ/ПДКᵢ (безразмерно). При использовании суммарного показателя с поправкой на число компонентов применяется формула:\n\nZ = ΣKᵢ − (n − 1).\n\nВ классической геохимической оценке Zc используют отношение к фону Cфᵢ, а не к ПДК, и учитывают компоненты с Kᵢ > 1 согласно методике. Для оценки суммы нормированных концентраций применяется показатель Kсум = Σ(Cᵢ/ПДКᵢ). Для группы суммации применяется именно сумма без вычитания. Формула с поправкой на число компонентов и простая сумма характеризуют разные показатели. Шкала геохимического Zc, рассчитанного относительно фона, не применяется автоматически к отношениям Cᵢ/ПДКᵢ."
+      },
+      {
+        id: "P16",
+        type: "practice",
+        num: 16,
+        topicKey: "air",
+        topicName: "15–30. Выбросы и рассеивание",
+        q: "16. Рассчитайте общую жесткость и коэффициент контрастности по заданным значениям концентраций загрязняющих веществ и соответствующим ПДК.",
+        a: "Общая жёсткость воды обусловлена преимущественно Ca²⁺ и Mg²⁺. Дано: C(Ca), C(Mg), мг/л, и ПДК/норматив жёсткости или отдельных веществ. При концентрациях именно ионов:\n\nЖ = C(Ca)/20,04 + C(Mg)/12,15, °Ж (ммоль экв/л).\n\nЕсли даны концентрации солей, сначала определить концентрации ионов по молярным массам. Коэффициент контрастности по нормативу: Kж = Ж/Ждоп, где обе величины в °Ж; для отдельного вещества Kᵢ = Cᵢ/ПДКᵢ. K > 1 — превышение. В геохимии контрастность иногда определяется относительно фона; тогда знаменатель — фоновая величина. Для вычисления общей жёсткости необходимы концентрации ионов кальция и магния; концентрации других загрязняющих веществ не используются вместо них."
+      },
+      {
+        id: "P17",
+        type: "practice",
+        num: 17,
+        topicKey: "air",
+        topicName: "15–30. Выбросы и рассеивание",
+        q: "17. Как нормируются в атмосферном воздухе вещества, относящиеся к одной группе суммации?",
+        a: "Для веществ с установленным эффектом суммации нормированная сумма не должна превышать единицу:\n\nΣ(Cᵢ/ПДКᵢ) ≤ 1.\n\nCᵢ — полная концентрация с учётом фона, мг/м³; ПДКᵢ — норматив того же периода осреднения. Каждое вещество проверяют также отдельно. Для иных типов комбинированного действия применяют установленный коэффициент/правило группы по СанПиН, а не суммируют все примеси без разбора."
+      },
+      {
+        id: "P18",
+        type: "practice",
+        num: 18,
+        topicKey: "air",
+        topicName: "15–30. Выбросы и рассеивание",
+        q: "18. Напишите формулы расчета максимальной приземной концентрации для горячего и холодного выбросов. Охарактеризуйте использующиеся показатели, какие значения они принимают, как определяются, приведите единицы измерения.",
+        a: "Расчёт для одиночного точечного источника с круглым устьем по приказу № 273, раздел V.\nИсходные данные: M — мощность выброса, г/с; H — высота источника, м; D — диаметр устья, м; w₀ — средняя скорость выхода смеси, м/с; Tг и Tв — температуры смеси и воздуха, °C; A — региональный коэффициент температурной стратификации (значения по приложению 2, например 140–250); F — коэффициент оседания; η — поправка на рельеф (1 для ровной/слабопересечённой местности при условиях методики). Горячий выброс характеризуется значительной положительной разностью температур ΔT, холодный — близкой к нулю разностью температур или преобладанием начального импульса струи. Расчётную температуру наружного воздуха выбирают согласно условиям методики.\n\nV₁ = πD²w₀/4, м³/с; ΔT = Tг − Tв, °C.\nf = 1000w₀²D/(H²ΔT); vм = 0,65·(V₁ΔT/H)^(1/3); v′м = 1,3w₀D/H; fе = 800(v′м)³.\n\nf, vм, v′м, fе — расчётные параметры эмпирической методики, значения подставляют в предписанных единицах.\n\n1) При горячем выбросе (f < 100 и vм ≥ 0,5):\nCм = A·M·F·m·n·η/[H²·(V₁ΔT)^(1/3)], мг/м³.\nm = 1/(0,67 + 0,1√f + 0,34·f^(1/3)); при fе < f < 100 для m использовать fе. Для f ≥ 100: m = 1,47/f^(1/3). Коэффициент n: при v < 0,5 — 4,4v; при 0,5 ≤ v < 2 — 0,532v² − 2,13v + 3,13; при v ≥ 2 — 1. Для горячего случая v = vм.\n\n2) При холодном выбросе (f ≥ 100 или 0 ≤ ΔT < 0,5 °C; v′м ≥ 0,5):\nCм = A·M·F·n·η·K/H^(4/3), мг/м³; K = D/(8V₁) = 1/[7,1√(w₀V₁)].\nВ холодном случае n определяют по v′м. При ΔT = 0 не вычислять f делением на ноль.\n\n3) Для предельно малых опасных скоростей (горячий vм < 0,5 либо холодный v′м < 0,5) применяется формула (13):\nCм = A·M·F·m′·η/H^(7/3); m′ = 2,86m (горячий), m′ = 0,9 (холодный).\n\nКоэффициент оседания F: F = 1 для газов и аэрозолей диаметром не более 10 мкм при отсутствии данных о распределении частиц; для иных аэрозолей обычно 2; 2,5; 3 в зависимости от эффективности очистки и условий п. 5.5 (соответственно > 90%, 75–90% включительно, < 75% или отсутствие очистки); при наличии распределения частиц F = 1 при vᵍ/Uм ≤ 0,015; F = 1,5 при 0,015 < vᵍ/Uм ≤ 0,030, где vᵍ — скорость оседания частицы расчётного диаметра; остальные случаи — по приложению 2. Коэффициенты m, n, F и η безразмерны; A и K — эмпирические коэффициенты в системе единиц методики, не произвольные безразмерные множители. Cм — вклад источника без фона. Сложный рельеф, застройка, источники иных типов требуют дополнительных поправок.\n\nПримеры региональных значений A: 250 — Читинская область и Бурятия; 200 — указанные южные и азиатские районы; 180 — европейская часть и Урал в полосе 50–52° с. ш.; 160 — севернее 52° (кроме центра); 140 — перечисленные центральные области. Для конкретного расчёта нужно сверить региональную таблицу действующей методики."
+      },
+      {
+        id: "P19",
+        type: "practice",
+        num: 19,
+        topicKey: "air",
+        topicName: "15–30. Выбросы и рассеивание",
+        q: "19. Изобразите схему распространения выбросов от источника с указанием направления ветра и расстояния до расчётной точки?",
+        a: "На схеме обозначены источник O, ось факела по направлению ветра и расчётную точку P. Ветер направлен вдоль оси факела, а точка P находится с подветренной стороны. x — расстояние вдоль оси, y — поперечное отклонение, r = √(x² + y²) — расстояние по прямой, м. Если P на оси, r = x. Стрелка ветра показывает, куда движется воздух; название румба означает, откуда он дует.",
+        svgType: "plumeTop"
+      },
+      {
+        id: "P20",
+        type: "practice",
+        num: 20,
+        topicKey: "air",
+        topicName: "15–30. Выбросы и рассеивание",
+        q: "20. Что показывает параметр Хₘ?",
+        a: "Xм — расстояние по горизонтали от основания источника до точки максимальной приземной концентрации Cм при неблагоприятных метеоусловиях и опасной скорости ветра. Измеряется в метрах. Не равно высоте трубы, дальности полного исчезновения примеси или границе СЗЗ. Для одиночного источника по методике расчётов рассеивания: Xм = (5 − F)dH/4, где d — коэффициент условий выброса по формулам (16–17), F — оседание, H — высота, м.\n\nДля горячего выброса:\n• d = 2,48·(1 + 0,28·fе^(1/3)) при vм ≤ 0,5;\n• d = 4,95vм·(1 + 0,28·f^(1/3)) при 0,5 < vм ≤ 2;\n• d = 7√vм·(1 + 0,28·f^(1/3)) при vм > 2.\n\nДля холодного:\n• d = 5,7 при v′м ≤ 0,5;\n• d = 11,4v′м при 0,5 < v′м ≤ 2;\n• d = 16√v′м при v′м > 2.\nПараметры f, fе, vм, v′м — по № 18."
+      },
+      {
+        id: "P21",
+        type: "practice",
+        num: 21,
+        topicKey: "air",
+        topicName: "15–30. Выбросы и рассеивание",
+        q: "21. ПДВ – это …? Объясните связь ПДВ с ПДК.",
+        a: "ПДВ — предельно допустимый выброс (традиционное название; в современном законодательстве — норматив допустимого выброса, НДВ). Это допустимая масса загрязняющего вещества в единицу времени для источника/совокупности источников, установленная так, чтобы соблюдались нормативы качества воздуха. ПДК — концентрация в среде, мг/м³; ПДВ/НДВ — масса за время (г/с, т/год). Связь: Cист + Cфон ≤ ПДК. Если Cист пропорциональна M и остальные параметры неизменны, Mдоп = M·(ПДК − Cфон)/Cист; при нескольких источниках и группах сумму вкладов рассчитывают совместно. На границе СЗЗ концентрация от всех источников предприятия вместе с фоном не должна превышать ПДК.\n\nДля одиночной трубы при Cф < ПДК можно выразить ПДВ из формул № 18:\nПДВгор = (ПДКм.р. − Cф)·H²·(V₁ΔT)^(1/3)/(A·F·m·n·η), г/с.\nПДВхол = (ПДКм.р. − Cф)·H^(4/3)·8V₁/(A·F·n·η·D), г/с.\n\nОбозначения — в № 18. При заданном условии Cф = 0,1·ПДКм.р. допустимый вклад источника составляет 0,9·ПДКм.р."
+      },
+      {
+        id: "P22",
+        type: "practice",
+        num: 22,
+        topicKey: "air",
+        topicName: "15–30. Выбросы и рассеивание",
+        q: "22. Какие факторы влияют на рассеивание загрязняющих веществ в атмосфере?",
+        a: "На рассеивание влияют метеорологические факторы (скорость и направление ветра, устойчивость атмосферы, инверсии, турбулентность, осадки), параметры источника (высота, диаметр, скорость, температура, массовый расход), свойства примеси (оседание, химические реакции), рельеф и застройка. Высокая труба и подъём нагретой струи обычно уменьшают максимум у земли, но могут переносить загрязнение дальше. Инверсия подавляет вертикальное перемешивание. Связь со скоростью ветра не всегда монотонна — существует опасная скорость."
+      },
+      {
+        id: "P23",
+        type: "practice",
+        num: 23,
+        topicKey: "air",
+        topicName: "15–30. Выбросы и рассеивание",
+        q: "23. Расстояние Xм (м) – это …?",
+        a: "Xм (м) — горизонтальное расстояние от источника до точки на оси факела, в которой достигается максимум приземной концентрации при расчётных неблагоприятных условиях. Для обычного одиночного источника Xм = (5 − F)dH/4. В расчёте оно нужно для выбора положения точек контроля и распределения концентрации по расстоянию."
+      },
+      {
+        id: "P24",
+        type: "practice",
+        num: 24,
+        topicKey: "air",
+        topicName: "15–30. Выбросы и рассеивание",
+        q: "24. С какой целью определяется значение опасной скорости ветра Uм (м/с)?",
+        a: "Опасную скорость Uм находят, чтобы определить наиболее неблагоприятный режим рассеивания, при котором вклад источника в приземную концентрацию максимален. Она нужна для расчёта Cм, Xм и концентраций при других скоростях. Это не скорость разрушительного ветра и не обязательно наиболее частая скорость по розе ветров. При необходимости сопоставляют Uм с диапазоном расчётных ветров местности."
+      },
+      {
+        id: "P25",
+        type: "practice",
+        num: 25,
+        topicKey: "air",
+        topicName: "15–30. Выбросы и рассеивание",
+        q: "25. Значение опасной скорости ветра Uм – это …?",
+        a: "Uм — скорость ветра на стандартной высоте 10 м над землёй, при которой достигается Cм; единица м/с. По методике расчётов рассеивания:\n\nДля горячего выброса:\n• при vм ≤ 0,5: Uм = 0,5;\n• при 0,5 < vм ≤ 2: Uм = vм;\n• при vм > 2: Uм = vм·(1 + 0,12√f).\n\nДля холодного выброса:\n• при v′м ≤ 0,5: Uм = 0,5;\n• при 0,5 < v′м ≤ 2: Uм = v′м;\n• при v′м > 2: Uм = 2,2v′м.\nПараметры f и v определены в № 18."
+      },
+      {
+        id: "P26",
+        type: "practice",
+        num: 26,
+        topicKey: "air",
+        topicName: "15–30. Выбросы и рассеивание",
+        q: "26. Запишите формулу расчета опасности загрязнения атмосферы J. Поясните входящие в нее величины.",
+        a: "Опасность загрязнения атмосферы можно оценивать по отношению суммарной концентрации загрязняющего вещества в расчётной точке к его предельно допустимой концентрации:\n\nJс = (Cист + Cф)/ПДКм.р.\n\nCист — вклад источника, например Cм в точке максимума, Cф — фон, ПДКм.р. — максимально разовый норматив, все в мг/м³. Jс ≤ 1 — норматив соблюдён. Для оценки превышения норматива выброса применяется другой показатель Jм = M/ПДВ, где M и ПДВ в г/с; при неизменных параметрах источника Jм = Cм/(ПДКм.р. − Cф). Порог также 1, но численные значения двух показателей при ненулевом фоне различаются. Для группы суммации проверяют Σ(Cᵢ/ПДКᵢ) ≤ 1. Эти показатели отличаются от комплексного индекса загрязнения атмосферы (ИЗА)."
+      },
+      {
+        id: "P27",
+        type: "practice",
+        num: 27,
+        topicKey: "air",
+        topicName: "15–30. Выбросы и рассеивание",
+        q: "27. Изобразите схему газо-воздушного факела. Укажите на схеме величины См и Xм.",
+        a: "Газовоздушный факел — струя выброса, переносимая ветром и расширяющаяся вследствие турбулентного перемешивания. На схеме сбоку показаны труба высотой H, направление ветра, подъём факела и его расширение. На графике приземной концентрации C(x) обозначен максимум Cм на расстоянии Xм. Cм — концентрация (мг/м³), а не высота факела. Xм — горизонтальная координата максимума, м.",
+        svgType: "plumeSide"
+      },
+      {
+        id: "P28",
+        type: "practice",
+        num: 28,
+        topicKey: "air",
+        topicName: "15–30. Выбросы и рассеивание",
+        q: "28. Что такое фоновая концентрация?",
+        a: "Фоновая концентрация Cфон — содержание вещества, обусловленное источниками, не учтёнными в данном расчёте, включая природный фон. Для воздуха используют данные наблюдений/расчётный фон соответствующего периода осреднения; для воды — условный фон в створе выше выпуска. Cобщ = Cист + Cфон, если фон исключает вклад рассматриваемого источника. Нельзя дважды учитывать один источник или добавлять среднегодовой фон к максимально разовой концентрации. При расчёте используется заданная или установленная фоновая концентрация."
+      },
+      {
+        id: "P29",
+        type: "practice",
+        num: 29,
+        topicKey: "air",
+        topicName: "15–30. Выбросы и рассеивание",
+        q: "29. Что такое температурная стратификация атмосферы?",
+        a: "Температурная стратификация — изменение температуры с высотой, определяющее устойчивость атмосферы и вертикальное перемешивание. При неустойчивом состоянии восходящие движения усиливаются; при устойчивом — подавляются; при нейтральном — близки к адиабатическим. Инверсия (температура растёт с высотой) препятствует подъёму воздуха, способствует накоплению примесей у земли. Коэффициент A в методике рассеивания отражает региональные условия неблагоприятной стратификации. Нейтральную стратификацию также называют безразличным состоянием атмосферы. Инверсия может быть естественной или антропогенно обусловленной."
+      },
+      {
+        id: "P30",
+        type: "practice",
+        num: 30,
+        topicKey: "air",
+        topicName: "15–30. Выбросы и рассеивание",
+        q: "30. Какие параметры источника влияют на рассеивание выброса?",
+        a: "Основные параметры: высота H (м), диаметр D (м) или размеры устья, скорость w₀ (м/с), расход V₁ (м³/с), температура Tг (°C), массовый выброс M (г/с), координаты и тип источника, продолжительность режима. Связь V₁ = πD²w₀/4 для круглого устья. Чем выше труба и больше подъём струи, тем обычно ниже максимальная приземная концентрация при прочих равных; увеличение M пропорционально увеличивает расчётную концентрацию. Для аэрозолей учитывают дисперсность и оседание."
+      },
+
+      // --- 31–43. Водные объекты и очистка ---
+      {
+        id: "P31",
+        type: "practice",
+        num: 31,
+        topicKey: "water",
+        topicName: "31–43. Водные объекты и очистка",
+        q: "31. Дайте определение термину НДС.",
+        a: "НДС — норматив допустимого сброса: максимально допустимая масса загрязняющего вещества в сточных водах, отводимая за единицу времени при установленном режиме сброса, чтобы обеспечить нормативы качества воды в контрольном створе. При определении НДС учитываются фоновая концентрация и условия разбавления. Старое название — ПДС (предельно допустимый сброс). Дано: расход q, концентрация CНДС, фоновая Cф, общая кратность разбавления n и ПДК соответствующего вида водопользования.\n\nНДС = q·CНДС, г/с при q в м³/с и CНДС в мг/л.\n\nДля консервативной примеси при расчёте по балансу смешения CНДС = n·(ПДК − Cф) + Cф, мг/л. Фактический сброс ФС = q·Cисх, г/с. Сравнить ФС с НДС и концентрацию в контрольном створе с ПДК. Нормативный расчёт НДС выполняют по приказу № 1118 с учётом всех его условий."
+      },
+      {
+        id: "P32",
+        type: "practice",
+        num: 32,
+        topicKey: "water",
+        topicName: "31–43. Водные объекты и очистка",
+        q: "32. Охарактеризуйте, какие бывают зоны разбавления при сбросе сточных вод в водоток.",
+        a: "I зона — начальное разбавление: интенсивное смешение сточных и речных вод за счёт разности скоростей струи стоков и течения.\nII зона — основное разбавление: загрязнение распределяется за счёт турбулентной диффузии.\nIII зона — самоочищение: разбавление практически завершено, дальнейшее уменьшение концентраций связано прежде всего с природными физическими, химическими и биологическими процессами.\n\nОбщая кратность разбавления n = nн·nо, где nн — начальное, nо — основное разбавление (безразмерные). Не всякая примесь способна к самоочищению."
+      },
+      {
+        id: "P33",
+        type: "practice",
+        num: 33,
+        topicKey: "water",
+        topicName: "31–43. Водные объекты и очистка",
+        q: "33. Охарактеризуйте, что такое створ, какие створы могут устанавливаться на водотоке для нормирования качества воды. На каком расстоянии устанавливается контрольный и фоновый створ от места сброса сточных вод?",
+        a: "Створ — условное поперечное сечение водотока. Нулевой створ — место выпуска сточных вод. Фоновый — выше выпуска, вне его влияния; там определяют Q и Cф. Контрольный (расчётный) — ниже выпуска, где проверяют Cр ≤ ПДК, в максимально загрязнённой струе. Контрольный створ в предусмотренных методикой № 1118 случаях устанавливается не далее 500 м от места сброса. По РД 52.24.622-2019 для условного фона типовые расстояния выше выпуска — 500 м для малых рек, 1 км для средних и больших, с учётом реальных условий. Расстояние до фонового створа зависит от гидрологических условий и не является одинаковым для всех рек."
+      },
+      {
+        id: "P34",
+        type: "practice",
+        num: 34,
+        topicKey: "water",
+        topicName: "31–43. Водные объекты и очистка",
+        q: "34. Как рассчитывается коэффициент извилистости водотока?",
+        a: "Коэффициент извилистости φ = Lф/Lп, где Lф — длина участка от нулевого до расчётного створа по фарватеру, Lп — расстояние между этими же створами по прямой, обе длины в метрах (или в одинаковых единицах). φ ≥ 1, безразмерный; φ = 1 для прямого участка. Чем больше φ, тем длиннее путь по руслу. φ входит в коэффициент α при расчёте основного разбавления."
+      },
+      {
+        id: "P35",
+        type: "practice",
+        num: 35,
+        topicKey: "water",
+        topicName: "31–43. Водные объекты и очистка",
+        q: "35. Какие вещества называют консервативными? Приведите примеры таких веществ.",
+        a: "Консервативные вещества — вещества, концентрация которых при переносе на рассматриваемом участке меняется главным образом за счёт смешения и разбавления, без значимой трансформации, осаждения или поглощения. Примеры: хлорид-ионы, некоторые растворённые соли при отсутствии реакций. Консервативность зависит от условий и времени переноса. Для расчёта используют баланс массы, без коэффициента распада; разбавление не уничтожает массу вещества."
+      },
+      {
+        id: "P36",
+        type: "practice",
+        num: 36,
+        topicKey: "water",
+        topicName: "31–43. Водные объекты и очистка",
+        q: "36. Какие вещества называют неконсервативными? Приведите примеры таких веществ.",
+        a: "Неконсервативные вещества в водотоке изменяют концентрацию не только вследствие разбавления, но и из-за биодеградации, окисления, сорбции, осаждения, летучести или иных превращений. Примеры: легкоокисляемая органика (БПК), аммоний при нитрификации, нефтепродукты, патогенные микроорганизмы. Для простого распада первого порядка Cизб(t) = Cизб(0)e^(−kt), где k — константа распада, 1/сут или 1/с, t — время в соответствующих единицах. Модель применяют только при обоснованном k."
+      },
+      {
+        id: "P37",
+        type: "practice",
+        num: 37,
+        topicKey: "water",
+        topicName: "31–43. Водные объекты и очистка",
+        q: "37. Дайте определение термину ЛПВ. Перечислите и охарактеризуйте виды ЛПВ.",
+        a: "ЛПВ (лимитирующий показатель вредности) — признак, характеризующий наименьшую безопасную концентрацию вещества в воде; наиболее рано проявляющееся неблагоприятное действие, по которому назначается ПДК. Например, соединения меди могут влиять на организмы, нарушать процессы самоочищения и придавать воде привкус. Если минимальная из безопасных концентраций относится к привкусу, ЛПВ — органолептический. Виды: общесанитарный (влияние на санитарный режим и самоочищение), органолептический (цвет, запах, вкус, прозрачность и др.), санитарно-токсикологический (вред человеку); для рыбохозяйственных вод также токсикологический и рыбохозяйственный. Конкретный ЛПВ определяют по таблице нормативов, а не произвольно."
+      },
+      {
+        id: "P38",
+        type: "practice",
+        num: 38,
+        topicKey: "water",
+        topicName: "31–43. Водные объекты и очистка",
+        q: "38. Какие бывают ЛПВ для водотока хозяйственно-питьевого и культурно-бытового вида водопользования?",
+        a: "Для питьевого, хозяйственно-бытового и культурно-бытового (рекреационного) водопользования типичные ЛПВ: санитарно-токсикологический (с.-т.), общесанитарный (общ.), органолептический (орг.). Первый ограничивает токсичность, второй — нарушение процессов самоочищения и кислородного режима, третий — ухудшение воспринимаемых свойств воды. Конкретный ЛПВ вещества и класс опасности определяются СанПиН 1.2.3685-21."
+      },
+      {
+        id: "P39",
+        type: "practice",
+        num: 39,
+        topicKey: "water",
+        topicName: "31–43. Водные объекты и очистка",
+        q: "39. Какие бывают ЛПВ для водотока рыбохозяйственного вида водопользования?",
+        a: "Для рыбохозяйственных вод выделяют токсикологический (токс.), санитарно-токсикологический (с.-т.), рыбохозяйственный (рыбхоз.), общесанитарный (общ.) и органолептический (орг.) признаки в зависимости от таблицы вещества. Токсикологический отражает действие на гидробионтов; рыбохозяйственный — ухудшение товарных качеств водных биоресурсов; общесанитарный — изменение санитарного режима; органолептический — ухудшение свойств воды; санитарно-токсикологический — санитарные и токсические эффекты. Применяется актуальное приложение к приказу Росрыболовства № 296."
+      },
+      {
+        id: "P40",
+        type: "practice",
+        num: 40,
+        topicKey: "water",
+        topicName: "31–43. Водные объекты и очистка",
+        q: "40. Как нормируются вещества, сбрасываемые в водный объект со сточными водами и относящиеся к одному лимитирующему показателю вредности?",
+        a: "Для веществ, подлежащих совместному нормированию по одному ЛПВ:\n\nΣ(Cᵢ/ПДКᵢ) ≤ 1.\n\nCᵢ — концентрация в контрольном створе с учётом фона, мг/л; ПДКᵢ — норматив применимого назначения воды, мг/л. Для санитарно-гигиенического нормирования правило относится к веществам 1-го и 2-го классов опасности с однонаправленным действием в предусмотренных нормативами случаях; для рыбохозяйственных — применять правила соответствующего норматива и методики НДС. Не суммировать произвольно вещества с разными ЛПВ. Проверить также индивидуальные ПДК и другие показатели качества."
+      },
+      {
+        id: "P41",
+        type: "practice",
+        num: 41,
+        topicKey: "water",
+        topicName: "31–43. Водные объекты и очистка",
+        q: "41. Приведите основные контролируемые параметры качества сточных вод, сбрасываемых в водоток.",
+        a: "Контролируют расход и температуру стока, pH, взвешенные вещества, БПК₅/БПКполн и ХПК, растворённый кислород (в водном объекте), минерализацию, аммоний, нитриты, нитраты, фосфаты, нефтепродукты, металлы, специфические реагенты производства, микробиологические показатели. Перечень определяется составом стока, нормативами, видом водопользования и программой контроля. Для каждого показателя проверяют концентрацию в стоке и/или контрольном створе, а при установленном НДС — также массу сброса за время. Показатели БПК и ХПК служат для оценки содержания органических веществ и возможности биохимической очистки."
+      },
+      {
+        id: "P42",
+        type: "practice",
+        num: 42,
+        topicKey: "water",
+        topicName: "31–43. Водные объекты и очистка",
+        q: "42. Рассчитайте по заданным значениям исходной концентрации и кратности разбавления концентрацию загрязняющего вещества в контрольном створе.",
+        a: "Дано: Cисх — концентрация примеси в сточной воде, мг/л; Cф — фон, мг/л; nн, nо — кратности начального и основного разбавления, n — общая кратность, безразмерная. По балансу смешения: n = nн·nо = (Cисх − Cф)/(Cр − Cф). Отсюда:\n\nCр = Cф + (Cисх − Cф)/n.\n\nCр — концентрация в расчётном (контрольном) створе, мг/л. При Cф = 0 получаем Cр = Cисх/n. При отсутствии отдельного начального разбавления n = nо. Если исходная концентрация задана как превышение над фоном, применяется выражение Cр = Cф + Cизб/n. Сравниваем Cр ≤ ПДК. При полном смешении n = (Q+q)/q, при частичном n = (γQ+q)/q, если отдельная зона начального разбавления не учитывается; Q и q — расходы, м³/с, γ — доля смешивающейся речной воды.\nЕсли задана общая кратность n, дополнительных гидравлических расчётов не требуется. Если даны исходные гидрологические данные, сначала находят начальное и основное разбавление по применимой методике. При сравнении берегового выпуска и выпуска в стрежень ε = 1 и 1,5 соответственно; коэффициент извилистости φ = Lф/Lп."
+      },
+      {
+        id: "P43",
+        type: "practice",
+        num: 43,
+        topicKey: "water",
+        topicName: "31–43. Водные объекты и очистка",
+        q: "43. Рассчитайте концентрацию загрязняющего вещества на выходе из очистных сооружений по данным исходной концентрации и эффективности очистки очистных сооружений? Предложите чем можно модернизировать очистные сооружения для доочистки сточных вод?",
+        a: "Дано: Cвх — исходная концентрация, мг/л; η — эффективность очистки, %; Cдоп — требуемая концентрация, мг/л. При неизменном расходе:\n\nCвых = Cвх·(1 − η/100).\n\nДля последовательных ступеней: Cкон = Cвх·Π(1 − ηⱼ/100); требуемая эффективность дополнительной ступени ηдоп = 100·(1 − Cдоп/Cвых), если Cвых > Cдоп. При изменении расхода нужен баланс массовых потоков Q·C.\n\nПодбор доочистки: взвеси — фильтр/флотация; органика — биореактор, уголь, озон; азот/фосфор — биологическое удаление или осаждение; металлы — осаждение, ионный обмен; соли — мембраны; микробы — УФ/дезинфекция. Выбор зависит от фактического загрязнителя. Для требуемой степени очистки до сброса в водоток сначала находят CНДС = n(ПДК − Cф)+Cф, затем ηтреб = (Cисх − CНДС)/Cисх·100%, если Cисх > CНДС."
+      },
+
+      // --- 44–55. Автомобильный транспорт ---
+      {
+        id: "P44",
+        type: "practice",
+        num: 44,
+        topicKey: "auto",
+        topicName: "44–55. Автотранспорт",
+        q: "44. На примере автомобиля объясните принцип работы бензинового двигателя.",
+        a: "Четырёхтактный бензиновый двигатель:\n1) впуск воздуха и топлива (при прямом впрыске топливо подаётся в цилиндр);\n2) сжатие;\n3) искровое воспламенение свечой, расширение газов и рабочий ход;\n4) выпуск отработавших газов.\n\nМощность передаётся от поршня через шатун на коленвал. Обычно нагрузку регулируют воздухом и количеством топлива; электронный блок поддерживает состав смеси. При неполном сгорании образуются CO и углеводороды, при высоких температурах — NOₓ. Трёхкомпонентный катализатор при близком к стехиометрическому составе уменьшает CO, HC и NOₓ."
+      },
+      {
+        id: "P45",
+        type: "practice",
+        num: 45,
+        topicKey: "auto",
+        topicName: "44–55. Автотранспорт",
+        q: "45. На примере автомобиля объясните принцип работы дизельного двигателя.",
+        a: "Четырёхтактный дизель:\n1) впуск воздуха;\n2) сильное сжатие воздуха с повышением температуры;\n3) впрыск дизтоплива около конца сжатия, самовоспламенение, расширение и рабочий ход;\n4) выпуск.\n\nНагрузка регулируется главным образом подачей топлива, обычно имеется избыток воздуха. Дизель эффективен благодаря высокой степени сжатия и особенностям рабочего процесса. Характерные выбросы — NOₓ и частицы сажи, также CO и HC. Используют EGR, окислительный катализатор, сажевый фильтр DPF и SCR с восстановителем."
+      },
+      {
+        id: "P46",
+        type: "practice",
+        num: 46,
+        topicKey: "auto",
+        topicName: "44–55. Автотранспорт",
+        q: "46. Сравните бензиновый и дизельный двигатели по способу воспламенения топлива, смесеобразованию и характеру выбросов.",
+        a: "Бензиновый двигатель: принудительное искровое воспламенение, смесеобразование во впуске или цилиндре, часто близкая к стехиометрической смесь.\nДизель: самовоспламенение впрыснутого топлива в сжатом горячем воздухе, преимущественно внутреннее смесеобразование, общий избыток воздуха.\n\nБензиновый без эффективной очистки склонен к выбросам CO и HC, дизель — NOₓ и сажи; бензиновый прямой впрыск тоже образует частицы. Фактические выбросы зависят от стандарта, режима, топлива, температуры и исправности систем нейтрализации, поэтому нельзя всегда считать один двигатель экологичнее другого."
+      },
+      {
+        id: "P47",
+        type: "practice",
+        num: 47,
+        topicKey: "auto",
+        topicName: "44–55. Автотранспорт",
+        q: "47. Составьте перечень загрязняющих веществ, поступающих в атмосферу при работе автомобильного двигателя.",
+        a: "Основные загрязнители выхлопа: CO (неполное сгорание), NO и NO₂ (высокотемпературное образование NOₓ), несгоревшие углеводороды и ЛОС, альдегиды, частицы (сажа и органический аэрозоль), SO₂ в зависимости от серы в топливе, полициклические ароматические углеводороды. CO₂ — парниковый газ; возможны CH₄ и N₂O. Отдельно учитывают испарения топлива, износ шин, тормозов, дорожного покрытия и повторное взвешивание пыли: это не выхлоп двигателя, но вклад автомобиля в загрязнение воздуха."
+      },
+      {
+        id: "P48",
+        type: "practice",
+        num: 48,
+        topicKey: "auto",
+        topicName: "44–55. Автотранспорт",
+        q: "48. Как определить исходные данные, необходимые для оценки выбросов автомобильного двигателя?",
+        a: "Для оценки собрать: тип/модель двигателя, вид топлива, экологический класс, системы очистки, режимы работы, продолжительность t, расход топлива B или массовый расход топлива b, пробег L, скорость и нагрузку. Получить удельные выбросы eᵢ по принятой методике, паспортным/испытательным данным либо измерить концентрацию и расход выхлопа. Для разных режимов нужны отдельные коэффициенты. Единицы eᵢ могут быть г/с, г/км, г/кВт·ч, г/кг топлива; выбирать формулу по единице и не смешивать несопоставимые данные. Нормы экологического класса — не автоматически фактический выброс конкретной машины. На практике фиксируют состав потока по шести группам, направление, число полос, длину участка, интенсивность движения (авт/ч), среднюю скорость, а на регулируемом перекрёстке — длительность красного сигнала, число циклов и число автомобилей в очереди. Удельные выбросы берут из таблиц 1–3 презентации, не подставляют данные другой группы."
+      },
+      {
+        id: "P49",
+        type: "practice",
+        num: 49,
+        topicKey: "auto",
+        topicName: "44–55. Автотранспорт",
+        q: "49. Как рассчитать массу выброса выбранного загрязняющего вещества за заданное время работы двигателя?",
+        a: "Дано: выбранное вещество i, время t и соответствующий массовый или удельный выброс.\nЕсли ṁᵢ в г/с, t в с: mᵢ = ṁᵢ·t, г.\nЕсли eᵢ в г/км и L в км: mᵢ = eᵢL;\nЕсли eᵢ в г/кг топлива и B в кг: mᵢ = eᵢB;\nЕсли eᵢ в г/кВт·ч, мощность P в кВт и t в ч: mᵢ = eᵢPt.\nПри измерении концентрации Cᵢ (мг/м³) и объёмного расхода Qг (м³/с): ṁᵢ = CᵢQг/1000, г/с; привести газовые параметры к одинаковым условиям.\nДля переменных режимов mᵢ = Σṁᵢⱼtⱼ. Перевод: г в кг — деление на 1000. Формула выбирается в зависимости от единиц исходных данных; альтернативные оценки не суммируются. Для пробеговых выбросов используется MПₖ,ᵢ, г/км, для машин у перекрёстка — M′Пᵢ,ₖ, г/мин. Для одной машины на холостом ходу масса = M′Пᵢ,ₖ·tмин, г; при движении масса = MПₖ,ᵢ·L·kᵥ, г, если применима поправка скорости."
+      },
+      {
+        id: "P50",
+        type: "practice",
+        num: 50,
+        topicKey: "auto",
+        topicName: "44–55. Автотранспорт",
+        q: "50. Как сравнить выбросы двигателя на холостом ходу, при разгоне и при равномерном движении?",
+        a: "Разделить цикл на холостой ход, разгон, равномерное движение. Для каждого режима получить ṁᵢⱼ (г/с) и tⱼ (с); mᵢⱼ = ṁᵢⱼtⱼ, mсум = Σmᵢⱼ. Сравнивать г/с при одинаковом времени или общую массу за режим; г/км для холостого хода не определяются (пробег нулевой). При разгоне возрастают нагрузка и расход топлива, могут усиливаться выбросы; на холостом ходу выхлоп продолжается без полезного пробега; при равномерном движении часто ниже удельный расход. Фактический результат зависит от двигателя, холодного пуска и нейтрализации; без измерений нельзя задать универсальный порядок для каждого вещества. Для бензиновых двигателей без эффективной нейтрализации на холостом ходу характерно возможное увеличение объёмной доли CO и концентрации углеводородов, при полной нагрузке — увеличение выбросов NOₓ. Характер изменения зависит от конструкции и режима двигателя. Концентрация и масса выброса различаются: нужно учитывать расход выхлопных газов."
+      },
+      {
+        id: "P51",
+        type: "practice",
+        num: 51,
+        topicKey: "auto",
+        topicName: "44–55. Автотранспорт",
+        q: "51. Как классифицировать автомобиль как источник загрязнения атмосферного воздуха?",
+        a: "Автомобиль — передвижной источник выбросов, поскольку перемещается вместе с источником. Выхлопная труба является локализованным организованным выходом, но автомобиль в целом не становится стационарным источником. При неподвижной работе его выхлоп в расчётной модели можно приблизить точечным источником; при движении — движущимся точечным. Испарения, износ и пыление образуют дополнительные, часто неорганизованные выбросы. Категорию источника по праву и геометрическую расчётную модель различают. Следовательно, выхлоп отдельного автомобиля характеризуется как передвижной, точечный, организованный источник; дополнительные выбросы износа и испарений могут быть неорганизованными."
+      },
+      {
+        id: "P52",
+        type: "practice",
+        num: 52,
+        topicKey: "auto",
+        topicName: "44–55. Автотранспорт",
+        q: "52. Как классифицировать участок автодороги с транспортным потоком как источник загрязнения атмосферного воздуха?",
+        a: "Участок автодороги с движущимся транспортным потоком моделируют как линейный неорганизованный источник: отдельные выхлопы распределены вдоль дороги, сама дорога не имеет единого устья. Поток состоит из передвижных источников; в расчётной модели участок фиксирован.\n\nМощность выброса транспортного потока определяется по формуле:\nM_Lᵢ = (L/3600)·Σ(MПₖ,ᵢ·Gₖ·kᵥ,ₖ,ᵢ), г/с.\n\nL — длина участка, км (без зоны регулируемого перекрёстка, если она считается отдельно); MПₖ,ᵢ — пробеговый выброс i-го вещества для k-й группы, г/км; Gₖ — интенсивность движения по всем полосам в обоих направлениях, авт/ч; kᵥ,ₖ,ᵢ — безразмерная поправка на среднюю скорость. Пробеговые выбросы и поправочные коэффициенты определяют по соответствующим таблицам для групп транспорта и веществ. Деление на 3600 переводит часы в секунды.\n\nДля очереди на перекрёстке при P в минутах и M′П в г/мин масса за 20 минут:\nmпер = ΣₙΣₖ(Pₙ·M′Пᵢ,ₖ·Gₖ,ₙ), г.\nPₙ — время запрещающего сигнала, Nц — число циклов, Gₖ,ₙ — число машин группы в конце цикла. Если P постоянно, вынести его за сумму. Средняя мощность за 20 мин Mпер = mпер/1200, г/с."
+      },
+      {
+        id: "P53",
+        type: "practice",
+        num: 53,
+        topicKey: "auto",
+        topicName: "44–55. Автотранспорт",
+        q: "53. Чем следует руководствоваться при выборе соответствующей ПДК для сравнения с рассчитанной концентрацией загрязняющего вещества?",
+        a: "Нужно выбирать норматив для конкретного вещества, среды, территории и периода осреднения. Максимально разовую приземную концентрацию сравнивают с ПДКм.р. воздуха населённых мест, среднесуточную — с ПДКс.с., среднегодовую — с ПДКс.г. Воздух рабочей зоны нормируется отдельно. Для концентрации в выхлопной трубе нельзя напрямую применять ПДК атмосферного воздуха: сначала рассчитывают рассеивание до точки воздействия. Использовать актуальный СанПиН и при необходимости правила групп комбинированного действия."
+      },
+      {
+        id: "P54",
+        type: "practice",
+        num: 54,
+        topicKey: "auto",
+        topicName: "44–55. Автотранспорт",
+        q: "54. Дайте определение термину ПДК и приведите виды ПДК?",
+        a: "ПДК — предельно допустимая концентрация вредного вещества в окружающей среде, которая при установленных условиях воздействия не вызывает выявляемого вредного влияния на здоровье настоящего и последующих поколений. Для воздуха различают: ПДКс.с. — среднесуточная, для длительного круглосуточного дыхания; ПДКм.р. — максимально разовая, для кратковременного воздействия (около 20 минут); ПДКр.з. — рабочей зоны, для воздействия в течение рабочего стажа. Дополнительно для некоторых веществ есть ПДКс.г. Для воды — хозяйственно-питьевые/культурно-бытовые и рыбохозяйственные, для почвы — ПДК и ОДК. Единицы: воздух мг/м³, вода мг/л, почва мг/кг. ПДК — концентрация, а не масса выброса."
+      },
+      {
+        id: "P55",
+        type: "practice",
+        num: 55,
+        topicKey: "auto",
+        topicName: "44–55. Автотранспорт",
+        q: "55. Предложите меры по снижению выбросов автотранспорта.",
+        a: "Меры: исправность двигателя и систем нейтрализации, своевременное обслуживание форсунок, фильтров и датчиков, качественное топливо, сокращение холостого хода, плавное движение и оптимизация маршрутов. Для бензиновых — исправный трёхкомпонентный катализатор; для дизелей — EGR, DOC, DPF, SCR. На уровне города — общественный транспорт, электрификация, снижение заторов, организация грузовых потоков, уборка дорожной пыли. Электромобиль не имеет локального выхлопа, но сохраняются выбросы износа и жизненного цикла. Эффективность оценивают по массе конкретных загрязнителей. Первоочередные организационные меры — сокращение задержек на светофорах и пробок, уменьшение холостого хода, управление интенсивностью транспортных потоков. EGR — рециркуляция отработавших газов, DOC — окислительный катализатор, DPF — сажевый фильтр, SCR — каталитическое восстановление NOₓ."
+      },
+
+      // --- 56–57. Расчёты по водотоку ---
+      {
+        id: "P56",
+        type: "practice",
+        num: 56,
+        topicKey: "stream",
+        topicName: "56–57. Расчёты по водотоку",
+        q: "56. Рассчитайте коэффициент извилистости водотока. Поясните полученный результат.",
+        a: "Дано: Lф — длина по фарватеру от нулевого до расчётного створа, Lп — расстояние между этими же створами по прямой. Обе длины в м или км. При масштабе 1:S и измерении в см L(м) = l(см)·S/100. Для карты 1:10 000 один сантиметр на оригинале соответствует 100 м; при печати с изменением масштаба проверить масштаб. Для ломаной Lф = Σlⱼ после перевода масштаба.\n\nφ = Lф/Lп.\n\nφ = 1 — прямое русло; φ > 1 — извилистое, чем больше, тем длиннее путь по руслу относительно прямого. φ < 1 означает ошибку измерения или разные точки. При одинаковом масштабе отношение можно вычислять непосредственно по длинам на карте. Нужны заданные конечные точки или обе длины. φ используется при расчёте коэффициента α основного разбавления."
+      },
+      {
+        id: "P57",
+        type: "practice",
+        num: 57,
+        topicKey: "stream",
+        topicName: "56–57. Расчёты по водотоку",
+        q: "57. Рассчитайте по исходным данным допустимую к сбросу температуру сточных вод и сделайте вывод о возможности сброса сточных вод в водоток.",
+        a: "Дано: Tф — фоновая температура воды (°C), Tст — температура стока, n — кратность разбавления, ΔTдоп — допустимое повышение, Tпред — абсолютный предел, если применим. При одинаковой теплоёмкости и плотности воды, без теплопотерь:\n\nTкс = Tф + (Tст − Tф)/n.\nTкс.доп = Tф + ΔTдоп (если фон совпадает с нормативной базовой температурой); при абсолютном пределе взять минимум из двух.\nОбщая формула:\nTст.доп = Tф + n·(Tкс.доп − Tф).\n\nДля санитарного норматива летняя температура воды не должна увеличиваться более чем на 3 °C относительно среднемесячной температуры самого жаркого месяца за последние 10 лет; тогда Tкс.доп = Tбаза + 3, где Tбаза может отличаться от Tф. Для рыбохозяйственного назначения по приказу № 296 — повышение не более 5 °C относительно створа выше сброса в максимально загрязнённой струе до 500 м; проверить и прочие применимые требования. Сравнить Tст с Tст.доп и Tкс с Tкс.доп. Если выше — требуется охлаждение, снижение тепловой нагрузки или пересмотр режима. Без вида водопользования, фона, расхода/кратности и температуры стока вывод не делается. Формула следует из теплового баланса и применяется при указанных условиях смешения."
+      },
+
+      // --- 58–68. Классификация отходов ---
+      {
+        id: "P58",
+        type: "practice",
+        num: 58,
+        topicKey: "waste",
+        topicName: "58–68. Классификация отходов",
+        q: "58. *На какие классы опасности подразделяются отходы по степени негативного воздействия на окружающую среду? Охарактеризуйте каждый класс, приведите соответствующие интервалы показателя K и примеры.",
+        a: "По 89-ФЗ отходы разделены на пять классов. Интервалы K по приложению 1 приказа № 158:\n• I — чрезвычайно опасные, 10⁴ < K ≤ 10⁶ (например, отработанные ртутные лампы);\n• II — высокоопасные, 10³ < K ≤ 10⁴ (например, отработанные неповреждённые свинцовые аккумуляторы с электролитом);\n• III — умеренно опасные, 10² < K ≤ 10³ (например, некоторые отработанные моторные масла);\n• IV — малоопасные, 10 < K ≤ 10² (например, несортированный мусор от офисных и бытовых помещений организаций);\n• V — практически неопасные, K ≤ 10 (например, незагрязнённые отходы бетона).\n\nПримеры ориентировочные: конкретный вид определяется ФККО по составу и происхождению. Расчётный V класс подтверждается биотестированием. Степень воздействия последовательно снижается от I к V: I — крайне тяжёлые последствия для экосистемы; II — значительные и длительные; III — умеренные; IV — небольшие; V — практически отсутствующие при предусмотренных условиях обращения. Класс не отменяет обязанности безопасного обращения."
+      },
+      {
+        id: "P59",
+        type: "practice",
+        num: 59,
+        topicKey: "waste",
+        topicName: "58–68. Классификация отходов",
+        q: "59. *Что такое ФККО? Как устроен код вида отходов в ФККО? Объясните назначение блока, подтипа, группы, подгруппы, кода класса опасности отходов.",
+        a: "ФККО — федеральный классификационный каталог отходов, систематизирующий виды отходов РФ по происхождению, составу, состоянию и классу опасности.\n\nКод состоит из 11 цифр:\n• 1-я — блок,\n• 2-я — тип,\n• 3-я — подтип,\n• 4–6-я — группа (происхождение/технология),\n• 7–8-я — подгруппа (состав),\n• 9–10-я — позиция (агрегатное состояние и физическая форма),\n• 11-я — класс опасности 1–5; 0 используется для уровней классификации, не конкретного класса.\n\nПервые восемь знаков кодируют происхождение и состав. При выборе кода сверяют полное наименование и признаки, а не только последнюю цифру. Порядок ведения кадастра — приказ № 167 в редакции 2026 г."
+      },
+      {
+        id: "P60",
+        type: "practice",
+        num: 60,
+        topicKey: "waste",
+        topicName: "58–68. Классификация отходов",
+        q: "60. *Как рассчитывается показатель степени опасности отхода для окружающей среды K? Какое ограничение предусмотрено для V класса опасности, полученного расчетным методом?",
+        a: "Показатель степени опасности отхода K = ΣKᵢ = Σ(Cᵢ/Wᵢ). Cᵢ — содержание компонента в отходе, мг/кг; Wᵢ — коэффициент степени опасности компонента, условно мг/кг; Kᵢ и K безразмерны, m — число компонентов. Сначала установить компонентный состав, затем найти Wᵢ (таблица приложения 4 или расчёт), вычислить Kᵢ каждого и сложить, определить класс по № 58. Если получен V класс, необходимо подтвердить его биотестированием. При расхождении расчёта и биотестирования класс определяют по результату биотестирования (п. 17 приказа № 158)."
+      },
+      {
+        id: "P61",
+        type: "practice",
+        num: 61,
+        topicKey: "waste",
+        topicName: "58–68. Классификация отходов",
+        q: "61. *Как рассчитывается показатель степени опасности компонента отхода Ki? Как пересчитать массовую концентрацию компонента из массовой доли в мг/кг? Какие исходные данные нужны для определения Ci?",
+        a: "Kᵢ = Cᵢ/Wᵢ. Для определения Cᵢ нужны репрезентативная проба, химический/компонентный состав, массовая доля i-го вещества на согласованной основе (влажная или сухая масса) либо массы компонента и пробы.\n\n• Если ωᵢ — доля единицы: Cᵢ = ωᵢ·10⁶ мг/кг;\n• Если pᵢ — массовый процент: Cᵢ = pᵢ·10⁴ мг/кг;\n• Если mᵢ и mпр в одинаковых единицах: Cᵢ = (mᵢ/mпр)·10⁶.\n\nПроверка: сумма долей полного состава = 1 (или 100%); сумма Cᵢ = 10⁶ мг/кг. Wᵢ берётся по приказу № 158, единица условно мг/кг. Не путать массовый процент с мг/кг."
+      },
+      {
+        id: "P62",
+        type: "practice",
+        num: 62,
+        topicKey: "waste",
+        topicName: "58–68. Классификация отходов",
+        q: "62. *Какие первичные показатели опасности компонента отхода используются при определении класса опасности отхода? Как по значениям этих показателей определяются баллы Bj, соответствующие каждому оцененному первичному показателю опасности?",
+        a: "Первичные показатели по приложению 2 приказа № 158:\n1–2) ПДК/ОДК и класс в почве;\n3–4) ПДК/ОДУ/ОБУВ и класс в воде питьевого и хозяйственно-бытового назначения;\n5–6) рыбохозяйственная ПДК/ОБУВ и класс;\n7–8) атмосферная ПДК/ОБУВ и класс;\n9) допустимое содержание в пище;\n10) lg(S/ПДКв);\n11) lg(Cнас/ПДКр.з.);\n12) lg(Cнас/ПДКс.с. или м.р.);\n13) lg Kow;\n14) LD₅₀ при пероральном введении;\n15) LC₅₀ при ингаляции;\n16) LC₅₀ для гидробионтов за 96 ч;\n17) биологическая диссимиляция БД;\n18) персистентность;\n19) биоаккумуляция в пищевой цепочке.\n\nS — растворимость в воде, Cнас — насыщающая концентрация в воздухе, Kow — коэффициент распределения октанол/вода. Балл Bⱼ назначают по одному из четырёх столбцов нормативной таблицы: 1 — более опасное, 4 — менее опасное значение. Например, для почвенной ПДК в мг/кг: <1 — 1; 1–10 — 2; 10,1–100 — 3; >100 — 4. Для классов воды/воздуха: 1–4 соответствуют баллам 1–4. Для других показателей интервалы различаются; пользоваться приложением 2, а не универсальной шкалой.\n\nСправочная шкала приложения 2 (в каждом ряду интервалы соответствуют баллам 1 / 2 / 3 / 4):\n• ПДК в воде питьевого назначения и ПДК в воздухе: < 0,01 / 0,01–0,1 / 0,11–1 / > 1 (мг/л для воды, мг/м³ для воздуха).\n• Рыбохозяйственная ПДК, мг/л: < 0,001 / 0,001–0,01 / 0,011–0,1 / > 0,1.\n• Пищевые продукты, мг/кг: < 0,01 / 0,01–1 / 1,1–10 / > 10.\n• Класс почвы: 1 / 2 / 3 / не установлен.\n• lg(S/ПДКв) и lg(Cнас/ПДКр.з.): > 5 / 5–2 / 1,9–1 / < 1.\n• lg(Cнас/ПДКс.с. или м.р.): > 7 / 7–3,9 / 3,8–1,6 / < 1,6.\n• lg Kow: > 4 / 4–2 / 1,9–0 / < 0.\n• LD₅₀, мг/кг: < 15 / 15–150 / 151–5000 / > 5000.\n• LC₅₀ (ингаляция), мг/м³: < 500 / 500–5000 / 5001–50 000 / > 50 000.\n• LC₅₀ (гидробионты, 96 ч), мг/л: < 1 / 1–5 / 5,1–100 / > 100.\n• Биологическая диссимиляция БД = БПК₅/ХПК·100% (согласовать единицы): < 0,1 / 0,1–1 / 1–10 / > 10 %.\n• Персистентность: образование существенно более опасных продуктов / продуктов с усилением других критериев / близких по токсичности / менее токсичных.\n• Биоаккумуляция: во всех звеньях / в нескольких / в одном / отсутствует.\nПри пограничных значениях использовать точность и специальные оговорки приложения 2; не присваивать произвольный балл отсутствующим данным."
+      },
+      {
+        id: "P63",
+        type: "practice",
+        num: 63,
+        topicKey: "waste",
+        topicName: "58–68. Классификация отходов",
+        q: "63. *Что такое показатель информационного обеспечения Binf, как он рассчитывается и переводится в балл? Для чего используется этот показатель?",
+        a: "Показатель информационного обеспечения характеризует полноту сведений об опасности компонента. По действующему приказу № 158: Iинф = n/12, где n — число оцененных первичных показателей; знаменатель 12 установлен нормативом, несмотря на перечень из 19 показателей.\n\nBinf выбирают по приложению 3:\n• n < 6 (I < 0,5) — 1;\n• n = 6–8 — 2;\n• n = 9–10 — 3;\n• n ≥ 11 — 4.\n\nБалл включают в среднее при расчёте Xᵢ, что учитывает недостаточную изученность компонента. Не заменять Binf самим отношением n/12."
+      },
+      {
+        id: "P64",
+        type: "practice",
+        num: 64,
+        topicKey: "waste",
+        topicName: "58–68. Классификация отходов",
+        q: "64. *Как рассчитываются относительный параметр опасности Xi и унифицированный относительный параметр Zi? Как по найденному значению Zi определить Wi?",
+        a: "Для каждого компонента собрать n оценённых показателей и баллы Bⱼ; найти Binf по № 63. Далее:\n\nXᵢ = (ΣBⱼ + Binf)/(n + 1).\nZᵢ = (4Xᵢ − 1)/3.\n\nlg Wᵢ = 4 − 4/Zᵢ, если 1 ≤ Zᵢ < 2;\nlg Wᵢ = Zᵢ, если 2 ≤ Zᵢ ≤ 4;\nlg Wᵢ = 2 + 4/(6 − Zᵢ), если 4 < Zᵢ ≤ 5.\n\nWᵢ = 10^(lg Wᵢ), условно мг/кг.\n\nГраницы крайних ветвей в тексте п. 7 записаны строгими неравенствами; при Xᵢ = 1 или 4 используют соответствующие предельные значения Wᵢ = 1 или 10⁶ (для исключений прямо установлено 10⁶). Xᵢ, Zᵢ и баллы безразмерны. Затем Kᵢ = Cᵢ/Wᵢ. Чем меньше Xᵢ и Wᵢ, тем выше вклад при одинаковой концентрации."
+      },
+      {
+        id: "P65",
+        type: "practice",
+        num: 65,
+        topicKey: "waste",
+        topicName: "58–68. Классификация отходов",
+        q: "65. *Для каких компонентов при определении класса опасности отхода введены исключения по расчету Xi и Wi? Какие значения им приписываются?",
+        a: "По п. 11 приказа № 158 практически неопасными принимаются компоненты из распространённых химических элементов (O, N, C, P, S, Si, Al, Fe, Na, K, Ca, Mg, Ti), если их концентрации не превышают содержания в основных типах почв; также вещества природного происхождения, встречающиеся в живой природе (например, клетчатка, крахмал, белки). Им присваивают Xᵢ = 4 и Wᵢ = 10⁶ мг/кг; Zᵢ = 5. Исключение нельзя распространять на произвольное токсичное соединение лишь потому, что оно содержит один из перечисленных элементов. Для остальных компонентов — общий расчёт/табличное значение."
+      },
+      {
+        id: "P66",
+        type: "practice",
+        num: 66,
+        topicKey: "waste",
+        topicName: "58–68. Классификация отходов",
+        q: "66. *Для чего используется экспериментальный метод биотестирования? В каких случаях он применяется?",
+        a: "Биотестирование — экспериментальная оценка токсического действия водной вытяжки отхода на тест-организмы при разных разбавлениях. Определяют кратность разведения Kр, при которой вредное действие отсутствует. Применяют минимум два тест-объекта из разных систематических групп, итог — по более чувствительному.\n\nПо приложению 5 приказа № 158:\n• I — Kр > 10 000;\n• II — 1000 < Kр ≤ 10 000;\n• III — 100 < Kр ≤ 1000;\n• IV — 1 < Kр ≤ 100;\n• V — Kр = 1.\n\nМетод обязателен для подтверждения расчётного V класса, а также предусмотрен для угольных зол/шлаков, отходов добычи и обогащения угля и вытяжек с сухим остатком > 6 г/л (солеустойчивые тест-организмы). Допускается как самостоятельный критерий в предусмотренных случаях."
+      },
+      {
+        id: "P67",
+        type: "practice",
+        num: 67,
+        topicKey: "waste",
+        topicName: "58–68. Классификация отходов",
+        q: "67. *Что понимается под классом опасности отхода и под паспортом отхода? Почему определение класса опасности в первую очередь необходимо для составления паспорта опасного отхода, а также для правильной организации мест накопления и транспортирования отходов?",
+        a: "Класс опасности отхода — категория степени негативного воздействия на окружающую среду (I–V). Паспорт отхода — документ, удостоверяющий принадлежность отхода к определённому виду и классу, содержащий сведения о составе и характеристиках; обязательная паспортизация относится к I–IV классам. Класс определяет требования к накоплению, маркировке, совместимости, передаче и транспортированию, выбору лицензированного контрагента для соответствующих операций. Для I–II классов действуют специальные правила обращения. Паспорт сам по себе не заменяет требования безопасности перевозки опасных грузов. С 01.09.2026 действуют порядки № 286 (паспортизация) и № 246 (подтверждение класса)."
+      },
+      {
+        id: "P68",
+        type: "practice",
+        num: 68,
+        topicKey: "waste",
+        topicName: "58–68. Классификация отходов",
+        q: "68. *Как рассчитывается степень опасности компонента отхода для окружающей среды? Почему для установления класса опасности отхода важно знать точный компонентный состав отхода, и как степени опасности отдельных компонентов связаны со степенью опасности всего отхода?",
+        a: "Степень опасности отдельного компонента Kᵢ = Cᵢ/Wᵢ, всего отхода K = ΣKᵢ. Cᵢ — концентрация в мг/кг, Wᵢ — коэффициент опасности условно в мг/кг. Известный точный состав необходим, потому что даже небольшая массовая доля высокотоксичного компонента с малым Wᵢ может дать большой вклад в K. Алгоритм: установить состав и доли, привести к мг/кг, получить Wᵢ, вычислить Kᵢ, сложить и выбрать класс по интервалам № 58; при расчётном V — подтвердить биотестированием. Отсутствие данных о компоненте не означает его отсутствия или нулевой опасности. Расчёт без состава невозможен."
+      }
+    ];
+
+    /* ========================================================================
+       РАЗДЕЛ III. СПРАВОЧНИК ОСНОВНЫХ ФОРМУЛ (100% ИЗ ДОКУМЕНТА)
+       ======================================================================== */
+    const FORMULAS_DATA = [
+      {
+        title: "Интерполяция (№ 13)",
+        code: "x = L·(K* − K₁)/(K₂ − K₁)."
+      },
+      {
+        title: "Контрастность и суммарный показатель (№ 15–17)",
+        code: "Kᵢ = Cᵢ/ПДКᵢ;\nZ = ΣKᵢ − (n − 1), только если так определено методикой;\nдля установленной группы суммации Σ(Cᵢ/ПДКᵢ) ≤ 1."
+      },
+      {
+        title: "Жёсткость (№ 16)",
+        code: "Ж = C(Ca)/20,04 + C(Mg)/12,15, °Ж;\nKж = Ж/Ждоп."
+      },
+      {
+        title: "Горячий и холодный выброс (№ 18)",
+        code: "V₁ = πD²w₀/4;   ΔT = Tг − Tв.\nCм = A·M·F·m·n·η/[H²·(V₁ΔT)^(1/3)].\nCм = A·M·F·n·η·K/H^(4/3);   K = D/(8V₁).\nCм = A·M·F·m′·η/H^(7/3) (малые скорости)."
+      },
+      {
+        title: "Рассеивание (№ 20, 25, 26, 28)",
+        code: "Xм = (5 − F)dH/4;\nJс = (Cист + Cф)/ПДК;\nJм = M/ПДВ (показатель превышения норматива выброса);\nCобщ = Cист + Cф.\nUм и d — по ветвям в № 20, 25.\nПДВ = M·(ПДК − Cф)/Cм для одиночного источника при неизменных условиях."
+      },
+      {
+        title: "НДС и смешение (№ 31–42)",
+        code: "n = nн·nо;\nCр = Cф + (Cисх − Cф)/n;\nCНДС = Cф + n(ПДК − Cф);\nНДС = q·CНДС,   ФС = q·Cисх (г/с при q в м³/с и C в мг/л)."
+      },
+      {
+        title: "Эффективность очистки (№ 43)",
+        code: "Cвых = Cвх(1 − η/100);\nCкон = Cвх·Π(1 − ηⱼ/100)."
+      },
+      {
+        title: "Масса выброса транспорта (№ 49–52)",
+        code: "mᵢ = ṁᵢt или eᵢL (согласовать единицы);\nṁᵢ = CᵢQг/1000;\nM_Lᵢ = (L/3600)·Σ(MПₖ,ᵢ·Gₖ·kᵥ,ₖ,ᵢ);\nmпер = ΣₙΣₖ(Pₙ·M′Пᵢ,ₖ·Gₖ,ₙ),   Mпер = mпер/1200."
+      },
+      {
+        title: "Извилистость (№ 56)",
+        code: "φ = Lф/Lп;\nL(м) = l(см)·S/100."
+      },
+      {
+        title: "Тепловое разбавление (№ 57)",
+        code: "Tкс = Tф + (Tст − Tф)/n;\nTст.доп = Tф + n(Tкс.доп − Tф)."
+      },
+      {
+        title: "Опасность отходов (№ 58–68)",
+        code: "Cᵢ = pᵢ·10⁴ мг/кг (pᵢ в %);   Kᵢ = Cᵢ/Wᵢ;   K = ΣKᵢ.\nIинф = n/12;   Xᵢ = (ΣBⱼ + Binf)/(n + 1);\nZᵢ = (4Xᵢ − 1)/3;   Wᵢ = 10^(lg Wᵢ).\nВетви lg Wᵢ — в № 64."
+      }
+    ];
+
+    /* ========================================================================
+       SVG-СХЕМЫ ДЛЯ ПРАКТИЧЕСКИХ ЗАДАНИЙ № 19 И № 27
+       ======================================================================== */
+    function getSvgMarkup(svgType) {
+      if (svgType === "plumeTop") {
+        return `
+          <div class="svg-diagram-box">
+            <svg viewBox="0 0 600 185" xmlns="http://www.w3.org/2000/svg" aria-label="Схема распространения выбросов от источника O до расчётной точки P">
+              <defs>
+                <marker id="arrowBlue" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                  <path d="M0,0 L8,4 L0,8 Z" fill="#38bdf8"/>
+                </marker>
+                <marker id="arrowWhite" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <path d="M0,0 L7,3.5 L0,7 Z" fill="#e2e8f0"/>
+                </marker>
+                <marker id="arrowWhiteRev" markerWidth="7" markerHeight="7" refX="1" refY="3.5" orient="auto">
+                  <path d="M7,0 L0,3.5 L7,7 Z" fill="#e2e8f0"/>
+                </marker>
+              </defs>
+              <!-- Конус факела -->
+              <polygon points="40,108 570,35 570,175 40,116" fill="rgba(148,163,184,0.14)" stroke="#64748b" stroke-width="1.5"/>
+              <!-- Направление ветра -->
+              <text x="145" y="24" fill="#38bdf8" font-size="13" font-family="sans-serif">направление ветра</text>
+              <line x1="275" y1="20" x2="495" y2="20" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrowBlue)"/>
+              <!-- Ось факела -->
+              <line x1="40" y1="112" x2="570" y2="112" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="5,4"/>
+              <!-- Отрезок x -->
+              <line x1="46" y1="112" x2="365" y2="112" stroke="#f8fafc" stroke-width="2" marker-start="url(#arrowWhiteRev)" marker-end="url(#arrowWhite)"/>
+              <text x="202" y="130" fill="#f8fafc" font-size="14" font-weight="bold" font-family="serif">x</text>
+              <!-- Отрезок y -->
+              <line x1="370" y1="108" x2="370" y2="83" stroke="#f8fafc" stroke-width="1.6" marker-start="url(#arrowWhiteRev)" marker-end="url(#arrowWhite)"/>
+              <text x="380" y="99" fill="#f8fafc" font-size="14" font-weight="bold" font-family="serif">y</text>
+              <!-- Расстояние r по прямой -->
+              <line x1="40" y1="112" x2="370" y2="78" stroke="#fbbf24" stroke-width="1.6" stroke-dasharray="3,3"/>
+              <text x="205" y="86" fill="#fbbf24" font-size="14" font-weight="bold" font-family="serif">r</text>
+              <!-- Точка O -->
+              <circle cx="40" cy="112" r="5" fill="#38bdf8"/>
+              <text x="32" y="136" fill="#f8fafc" font-size="13" font-family="sans-serif">O — источник</text>
+              <!-- Точка P -->
+              <circle cx="370" cy="78" r="5" fill="#10b981"/>
+              <text x="378" y="72" fill="#6ee7b7" font-size="13" font-family="sans-serif">P — расчётная точка</text>
+            </svg>
+            <div class="svg-caption">Условная схема: вид сверху (r = √(x² + y²))</div>
+          </div>
+        `;
+      }
+      if (svgType === "plumeSide") {
+        return `
+          <div class="svg-diagram-box">
+            <svg viewBox="0 0 600 285" xmlns="http://www.w3.org/2000/svg" aria-label="Схема газо-воздушного факела и график концентрации C(x)">
+              <defs>
+                <marker id="arrSide" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <path d="M0,0 L7,3.5 L0,7 Z" fill="#38bdf8"/>
+                </marker>
+                <marker id="arrAxis" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                  <path d="M0,0 L7,3.5 L0,7 Z" fill="#e2e8f0"/>
+                </marker>
+              </defs>
+              <!-- ВЕРХНЯЯ ЧАСТЬ: ТРУБА И ФАКЕЛ -->
+              <text x="200" y="22" fill="#38bdf8" font-size="13" font-family="sans-serif">ветер</text>
+              <line x1="242" y1="18" x2="480" y2="18" stroke="#38bdf8" stroke-width="2" marker-end="url(#arrSide)"/>
+              <text x="220" y="48" fill="#cbd5e1" font-size="13" font-family="sans-serif">расширение факела</text>
+              <!-- Облако факела -->
+              <path d="M 60,92 Q 240,35 580,22 L 580,120 Q 240,98 60,96 Z" fill="rgba(148,163,184,0.18)"/>
+              <!-- Ось факела -->
+              <path d="M 60,94 Q 240,66 580,62" fill="none" stroke="#94a3b8" stroke-width="1.5" stroke-dasharray="4,3"/>
+              <!-- Труба H -->
+              <rect x="48" y="92" width="24" height="52" fill="#475569" stroke="#cbd5e1" stroke-width="1.5"/>
+              <line x1="30" y1="94" x2="30" y2="142" stroke="#e2e8f0" stroke-width="1.5"/>
+              <text x="14" y="122" fill="#f8fafc" font-size="14" font-weight="bold" font-family="serif">H</text>
+              <!-- Поверхность земли -->
+              <line x1="10" y1="144" x2="585" y2="144" stroke="#e2e8f0" stroke-width="2"/>
+
+              <!-- НИЖНЯЯ ЧАСТЬ: ГРАФИК C(x) -->
+              <!-- Ось C(x) -->
+              <line x1="60" y1="262" x2="60" y2="168" stroke="#e2e8f0" stroke-width="1.8" marker-end="url(#arrAxis)"/>
+              <text x="68" y="172" fill="#f8fafc" font-size="13" font-family="sans-serif">C(x), мг/м³</text>
+              <!-- Ось x -->
+              <line x1="60" y1="262" x2="580" y2="262" stroke="#e2e8f0" stroke-width="1.8" marker-end="url(#arrAxis)"/>
+              <text x="552" y="278" fill="#f8fafc" font-size="13" font-family="sans-serif">x, м</text>
+              <!-- Кривая концентрации -->
+              <path d="M 60,262 C 110,210 165,190 220,190 C 310,190 430,222 575,244" fill="none" stroke="#10b981" stroke-width="2.6"/>
+              <!-- Проекции максимума Cм и Xм -->
+              <line x1="60" y1="190" x2="220" y2="190" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <line x1="220" y1="190" x2="220" y2="262" stroke="#fbbf24" stroke-width="1.4" stroke-dasharray="4,3"/>
+              <circle cx="220" cy="190" r="4.5" fill="#fbbf24"/>
+              <text x="30" y="194" fill="#fbbf24" font-size="13" font-weight="bold" font-family="sans-serif">Cм</text>
+              <text x="210" y="278" fill="#fbbf24" font-size="13" font-weight="bold" font-family="sans-serif">Xм</text>
+            </svg>
+            <div class="svg-caption">Условная схема: вид сбоку и график приземной концентрации C(x)</div>
+          </div>
+        `;
+      }
+      return "";
+    }
+
+    /* ========================================================================
+       СОСТОЯНИЕ ПРИЛОЖЕНИЯ И ХРАНИЛИЩЕ
+       ======================================================================== */
+    const STORAGE_KEY = "ecology_exam_learned_v1";
+    let state = {
+      tab: "all",          // all | theory | practice | formulas | unlearned
+      subTopic: "all",     // all | map | air | water | auto | stream | waste
+      search: "",
+      openIds: new Set(),
+      learnedIds: new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]")),
+      watchMode: false,
+      watchTab: "theory",  // theory | practice | formulas
+      watchSelectedId: null,
+      watchSearch: ""
+    };
+
+    function saveLearned() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(Array.from(state.learnedIds)));
+      updateProgressUI();
+    }
+
+    /* ========================================================================
+       УТИЛИТЫ ПОИСКА И ПОДСВЕТКИ
+       ======================================================================== */
+    function escapeHtml(str) {
+      return str
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function highlightText(text, query) {
+      const safe = escapeHtml(text);
+      if (!query) return safe;
+      const escapedQuery = query.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const regex = new RegExp(`(${escapedQuery})`, "gi");
+      return safe.replace(regex, '<mark class="hl">$1</mark>');
+    }
+
+    function filterQuestions() {
+      const q = state.search.trim().toLowerCase();
+
+      return QUESTIONS_DATA.filter(item => {
+        // Фильтр вкладок
+        if (state.tab === "theory" && item.type !== "theory") return false;
+        if (state.tab === "practice") {
+          if (item.type !== "practice") return false;
+          if (state.subTopic !== "all" && item.topicKey !== state.subTopic) return false;
+        }
+        if (state.tab === "unlearned" && state.learnedIds.has(item.id)) return false;
+
+        // Поиск
+        if (!q) return true;
+
+        const codeLabel = (item.type === "theory" ? `т${item.num}` : `п${item.num}`);
+        const altLabel = (item.type === "theory" ? `теория ${item.num}` : `практика ${item.num}`);
+        const haystack = `${item.id} ${codeLabel} ${altLabel} ${item.topicName} ${item.q} ${item.a}`.toLowerCase();
+        return haystack.includes(q);
+      });
+    }
+
+    /* ========================================================================
+       РЕНДЕРИНГ ОСНОВНОГО ПОРТАЛА
+       ======================================================================== */
+    function updateProgressUI() {
+      const total = QUESTIONS_DATA.length;
+      const learned = state.learnedIds.size;
+      const pct = Math.round((learned / total) * 100);
+      document.getElementById("learnedText").textContent = `Выучено: ${learned} / ${total}`;
+      document.getElementById("progressBarFill").style.width = `${pct}%`;
+    }
+
+    function renderMainContent() {
+      const contentArea = document.getElementById("contentArea");
+      const bulkActions = document.getElementById("bulkActions");
+      const counterLabel = document.getElementById("counterLabel");
+      const subfiltersRow = document.getElementById("practiceSubfilters");
+
+      // Показ/скрытие подфильтров практики
+      if (state.tab === "practice") {
+        subfiltersRow.classList.remove("hidden");
+      } else {
+        subfiltersRow.classList.add("hidden");
+      }
+
+      // Если выбрана вкладка "Формулы"
+      if (state.tab === "formulas") {
+        bulkActions.style.display = "none";
+        const q = state.search.trim().toLowerCase();
+        const filteredFormulas = FORMULAS_DATA.filter(f =>
+          !q || f.title.toLowerCase().includes(q) || f.code.toLowerCase().includes(q)
+        );
+        counterLabel.textContent = `Разделов формул: ${filteredFormulas.length} из ${FORMULAS_DATA.length}`;
+
+        if (filteredFormulas.length === 0) {
+          contentArea.className = "";
+          contentArea.innerHTML = `<div class="empty-state">По запросу «${escapeHtml(state.search)}» формулы не найдены.</div>`;
+          return;
+        }
+
+        contentArea.className = "formulas-grid";
+        contentArea.innerHTML = filteredFormulas.map(f => `
+          <div class="f-card">
+            <div class="f-card-title">${highlightText(f.title, state.search.trim())}</div>
+            <div class="f-card-code">${highlightText(f.code, state.search.trim())}</div>
+          </div>
+        `).join("");
+        return;
+      }
+
+      // Рендеринг списка вопросов
+      bulkActions.style.display = "flex";
+      contentArea.className = "questions-list";
+      const list = filterQuestions();
+      counterLabel.textContent = `Показано: ${list.length} из ${QUESTIONS_DATA.length}`;
+
+      if (list.length === 0) {
+        contentArea.innerHTML = `
+          <div class="empty-state">
+            Ничего не найдено по запросу «${escapeHtml(state.search)}». Попробуйте изменить фильтр или строку поиска.
+          </div>
+        `;
+        return;
+      }
+
+      const queryTrim = state.search.trim();
+
+      contentArea.innerHTML = list.map(item => {
+        const isOpen = state.openIds.has(item.id) || queryTrim.length >= 2;
+        const isLearned = state.learnedIds.has(item.id);
+        const badgeText = item.type === "theory" ? `Т-${item.num}` : `П-${item.num}`;
+
+        return `
+          <article class="q-card ${isOpen ? "open" : ""} ${isLearned ? "learned" : ""}" data-id="${item.id}">
+            <button type="button" class="q-header" data-action="toggle" data-id="${item.id}">
+              <span class="q-num ${item.type}">${badgeText}</span>
+              <div class="q-title-wrap">
+                <div class="q-meta">
+                  <span class="q-topic-tag">${escapeHtml(item.topicName)}</span>
+                  ${isLearned ? '<span style="color:#6ee7b7;font-weight:600;">✓ Выучено</span>' : ""}
+                </div>
+                <div class="q-title">${highlightText(item.q, queryTrim)}</div>
+              </div>
+              <span class="q-chevron">▼</span>
+            </button>
+            <div class="q-body">
+              <div class="q-answer">${highlightText(item.a, queryTrim)}</div>
+              ${item.svgType ? getSvgMarkup(item.svgType) : ""}
+              <div class="q-footer">
+                <button type="button" class="learn-toggle ${isLearned ? "checked" : ""}" data-action="learn" data-id="${item.id}">
+                  ${isLearned ? "✓ Выучено (нажмите, чтобы снять)" : "○ Отметить как выученный"}
+                </button>
+                <button type="button" class="btn btn-xs" data-action="watch-jump" data-id="${item.id}">
+                  ⌚ Открыть на часах
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    /* ========================================================================
+       ЭКЗАМЕНАЦИОННЫЙ БИЛЕТ / САМОПРОВЕРКА
+       ======================================================================== */
+    function generateTicket() {
+      const theoryPool = QUESTIONS_DATA.filter(x => x.type === "theory");
+      const practicePool = QUESTIONS_DATA.filter(x => x.type === "practice");
+      const tItem = theoryPool[Math.floor(Math.random() * theoryPool.length)];
+      const pItem = practicePool[Math.floor(Math.random() * practicePool.length)];
+
+      const ticketBody = document.getElementById("ticketBody");
+      ticketBody.innerHTML = `
+        <div class="ticket-block">
+          <div class="ticket-label t-blue">Вопрос 1 • Теоретический (№ ${tItem.num})</div>
+          <div class="ticket-question">${escapeHtml(tItem.q)}</div>
+          <button type="button" class="btn btn-xs" onclick="this.nextElementSibling.classList.toggle('shown'); this.textContent = this.nextElementSibling.classList.contains('shown') ? 'Скрыть эталонный ответ' : 'Показать эталонный ответ';">
+            Показать эталонный ответ
+          </button>
+          <div class="ticket-answer">${escapeHtml(tItem.a)}</div>
+        </div>
+
+        <div class="ticket-block">
+          <div class="ticket-label t-green">Вопрос 2 • Практическое задание (№ ${pItem.num} • ${escapeHtml(pItem.topicName)})</div>
+          <div class="ticket-question">${escapeHtml(pItem.q)}</div>
+          <button type="button" class="btn btn-xs" onclick="this.nextElementSibling.classList.toggle('shown'); this.textContent = this.nextElementSibling.classList.contains('shown') ? 'Скрыть эталонный ответ' : 'Показать эталонный ответ';">
+            Показать эталонный ответ
+          </button>
+          <div class="ticket-answer">
+            ${escapeHtml(pItem.a)}
+            ${pItem.svgType ? getSvgMarkup(pItem.svgType) : ""}
+          </div>
+        </div>
+      `;
+    }
+
+    /* ========================================================================
+       РЕЖИМ УМНЫХ ЧАСОВ (WATCH MODE)
+       ======================================================================== */
+    function openWatchMode(jumpToId = null) {
+      state.watchMode = true;
+      if (jumpToId) {
+        const item = QUESTIONS_DATA.find(x => x.id === jumpToId);
+        if (item) {
+          state.watchTab = item.type;
+          state.watchSelectedId = item.id;
+        }
+      }
+      document.getElementById("watchOverlay").classList.add("active");
+      document.body.style.overflow = "hidden";
+      renderWatchUI();
+    }
+
+    function closeWatchMode() {
+      state.watchMode = false;
+      document.getElementById("watchOverlay").classList.remove("active");
+      document.body.style.overflow = "";
+    }
+
+    function renderWatchUI() {
+      const watchBody = document.getElementById("watchBody");
+      const watchHeaderTitle = document.getElementById("watchHeaderTitle");
+
+      // Если открыт конкретный вопрос на часах
+      if (state.watchSelectedId) {
+        const currentIndex = QUESTIONS_DATA.findIndex(x => x.id === state.watchSelectedId);
+        const item = QUESTIONS_DATA[currentIndex];
+        if (!item) {
+          state.watchSelectedId = null;
+          renderWatchUI();
+          return;
+        }
+
+        const prefix = item.type === "theory" ? "Теор." : "Практ.";
+        watchHeaderTitle.textContent = `⌚ ${prefix} №${item.num}`;
+
+        const prevItem = currentIndex > 0 ? QUESTIONS_DATA[currentIndex - 1] : null;
+        const nextItem = currentIndex < QUESTIONS_DATA.length - 1 ? QUESTIONS_DATA[currentIndex + 1] : null;
+
+        watchBody.innerHTML = `
+          <div class="watch-detail-header">
+            <button type="button" class="w-nav-btn" id="wBackBtn">☰ Сетка</button>
+            <button type="button" class="w-nav-btn" id="wPrevBtn" ${!prevItem ? "disabled style='opacity:0.4'" : ""}>◀</button>
+            <button type="button" class="w-nav-btn" id="wNextBtn" ${!nextItem ? "disabled style='opacity:0.4'" : ""}>▶</button>
+          </div>
+          <div class="watch-q-title">${escapeHtml(item.q)}</div>
+          <div class="watch-q-text">${escapeHtml(item.a)}</div>
+          ${item.svgType ? getSvgMarkup(item.svgType) : ""}
+          <div style="height:24px;"></div>
+        `;
+        watchBody.scrollTop = 0;
+
+        document.getElementById("wBackBtn").onclick = () => {
+          state.watchSelectedId = null;
+          renderWatchUI();
+        };
+        if (prevItem) {
+          document.getElementById("wPrevBtn").onclick = () => {
+            state.watchSelectedId = prevItem.id;
+            renderWatchUI();
+          };
+        }
+        if (nextItem) {
+          document.getElementById("wNextBtn").onclick = () => {
+            state.watchSelectedId = nextItem.id;
+            renderWatchUI();
+          };
+        }
+        return;
+      }
+
+      // Экран выбора на часах (Сетка номеров или Формулы)
+      watchHeaderTitle.textContent = "⌚ Экология (118)";
+
+      let innerHtml = `
+        <div class="watch-mode-tabs">
+          <button type="button" class="w-tab ${state.watchTab === "theory" ? "active" : ""}" data-wtab="theory">Теор 50</button>
+          <button type="button" class="w-tab ${state.watchTab === "practice" ? "active" : ""}" data-wtab="practice">Прак 68</button>
+          <button type="button" class="w-tab ${state.watchTab === "formulas" ? "active" : ""}" data-wtab="formulas">Формулы</button>
+        </div>
+        <input
+          type="text"
+          id="watchSearchInput"
+          class="watch-search"
+          placeholder="№ или слово..."
+          value="${escapeHtml(state.watchSearch)}"
+        />
+      `;
+
+      const wq = state.watchSearch.trim().toLowerCase();
+
+      if (state.watchTab === "formulas") {
+        const fList = FORMULAS_DATA.filter(f =>
+          !wq || f.title.toLowerCase().includes(wq) || f.code.toLowerCase().includes(wq)
+        );
+        innerHtml += fList.map(f => `
+          <div class="watch-formula-item">
+            <div class="watch-formula-title">${escapeHtml(f.title)}</div>
+            <div class="watch-formula-code">${escapeHtml(f.code)}</div>
+          </div>
+        `).join("");
+      } else {
+        const qList = QUESTIONS_DATA.filter(item => {
+          if (item.type !== state.watchTab) return false;
+          if (!wq) return true;
+          return (
+            String(item.num) === wq ||
+            item.q.toLowerCase().includes(wq) ||
+            item.a.toLowerCase().includes(wq)
+          );
+        });
+
+        innerHtml += `<div class="watch-num-grid">` + qList.map(item => `
+          <button type="button" class="w-num-btn ${state.learnedIds.has(item.id) ? "learned" : ""}" data-wid="${item.id}">
+            ${item.num}
+          </button>
+        `).join("") + `</div>`;
+      }
+
+      watchBody.innerHTML = innerHtml;
+
+      // Привязка событий внутри часов
+      watchBody.querySelectorAll(".w-tab").forEach(btn => {
+        btn.onclick = () => {
+          state.watchTab = btn.dataset.wtab;
+          renderWatchUI();
+        };
+      });
+
+      const wSearchEl = document.getElementById("watchSearchInput");
+      if (wSearchEl) {
+        wSearchEl.oninput = (e) => {
+          state.watchSearch = e.target.value;
+          renderWatchUI();
+          const el = document.getElementById("watchSearchInput");
+          if (el) {
+            el.focus();
+            el.setSelectionRange(el.value.length, el.value.length);
+          }
+        };
+      }
+
+      watchBody.querySelectorAll(".w-num-btn").forEach(btn => {
+        btn.onclick = () => {
+          state.watchSelectedId = btn.dataset.wid;
+          renderWatchUI();
+        };
+      });
+    }
+
+    /* ========================================================================
+       ИНИЦИАЛИЗАЦИЯ СОБЫТИЙ
+       ======================================================================== */
+    document.addEventListener("DOMContentLoaded", () => {
+      updateProgressUI();
+      renderMainContent();
+
+      // Автоматическое включение режима часов на сверхмалых экранах (<= 260px)
+      if (window.innerWidth <= 260) {
+        openWatchMode();
+      }
+
+      // Поиск
+      const searchInput = document.getElementById("searchInput");
+      const searchClear = document.getElementById("searchClear");
+
+      searchInput.addEventListener("input", (e) => {
+        state.search = e.target.value;
+        searchClear.classList.toggle("visible", state.search.length > 0);
+        renderMainContent();
+      });
+
+      searchClear.addEventListener("click", () => {
+        state.search = "";
+        searchInput.value = "";
+        searchClear.classList.remove("visible");
+        renderMainContent();
+        searchInput.focus();
+      });
+
+      // Основные вкладки
+      document.getElementById("mainTabs").addEventListener("click", (e) => {
+        const btn = e.target.closest(".tab-btn");
+        if (!btn) return;
+        state.tab = btn.dataset.tab;
+        document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMainContent();
+      });
+
+      // Подфильтры тем практики
+      document.getElementById("practiceSubfilters").addEventListener("click", (e) => {
+        const btn = e.target.closest(".subtab-btn");
+        if (!btn) return;
+        state.subTopic = btn.dataset.sub;
+        document.querySelectorAll(".subtab-btn").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        renderMainContent();
+      });
+
+      // Раскрыть все / Свернуть все
+      document.getElementById("expandAllBtn").addEventListener("click", () => {
+        filterQuestions().forEach(item => state.openIds.add(item.id));
+        renderMainContent();
+      });
+
+      document.getElementById("collapseAllBtn").addEventListener("click", () => {
+        state.openIds.clear();
+        renderMainContent();
+      });
+
+      // Делегирование кликов по карточкам вопросов
+      document.getElementById("contentArea").addEventListener("click", (e) => {
+        const actionEl = e.target.closest("[data-action]");
+        if (!actionEl) return;
+        const action = actionEl.dataset.action;
+        const id = actionEl.dataset.id;
+
+        if (action === "toggle") {
+          if (state.openIds.has(id)) {
+            state.openIds.delete(id);
+          } else {
+            state.openIds.add(id);
+          }
+          renderMainContent();
+        } else if (action === "learn") {
+          if (state.learnedIds.has(id)) {
+            state.learnedIds.delete(id);
+          } else {
+            state.learnedIds.add(id);
+          }
+          saveLearned();
+          renderMainContent();
+        } else if (action === "watch-jump") {
+          openWatchMode(id);
+        }
+      });
+
+      // Модальное окно "Билет"
+      const ticketModal = document.getElementById("ticketModal");
+      document.getElementById("openTicketBtn").addEventListener("click", () => {
+        generateTicket();
+        ticketModal.classList.add("open");
+      });
+      document.getElementById("newTicketBtn").addEventListener("click", generateTicket);
+      document.getElementById("closeTicketBtn").addEventListener("click", () => {
+        ticketModal.classList.remove("open");
+      });
+      ticketModal.addEventListener("click", (e) => {
+        if (e.target === ticketModal) ticketModal.classList.remove("open");
+      });
+
+      // Режим часов
+      document.getElementById("openWatchBtn").addEventListener("click", () => openWatchMode());
+      document.getElementById("exitWatchBtn").addEventListener("click", closeWatchMode);
+      document.getElementById("exitWatchHintBtn").addEventListener("click", closeWatchMode);
+    });
+  </script>
+</body>
+</html>
